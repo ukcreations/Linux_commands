@@ -442,8 +442,56 @@ const COLUMN_PAIRS = [
 
 const gridEl = document.getElementById('tmuxGrid');
 const searchInput = document.getElementById('searchInput');
+const themeBtn = document.getElementById('themeBtn');
+const zenBtn = document.getElementById('zenBtn');
 const livelyBtn = document.getElementById('livelyBtn');
 const exportBtn = document.getElementById('exportBtn');
+
+const THEMES = ['phosphor', 'tokyo', 'catppuccin', 'gruvbox', 'nord'];
+let themeIdx = 0;
+
+function applyTheme(name) {
+  const valid = THEMES.includes(name) ? name : 'phosphor';
+  themeIdx = THEMES.indexOf(valid);
+  if (valid === 'phosphor') {
+    delete document.documentElement.dataset.theme;
+  } else {
+    document.documentElement.dataset.theme = valid;
+  }
+  if (themeBtn) {
+    themeBtn.textContent = `[THEME: ${valid.toUpperCase()}]`;
+  }
+}
+
+function setZenMode(enabled) {
+  document.body.classList.toggle('is-zen', Boolean(enabled));
+  if (zenBtn) {
+    zenBtn.textContent = enabled ? '[ZEN: ON]' : '[ZEN]';
+  }
+}
+
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    themeIdx = (themeIdx + 1) % THEMES.length;
+    applyTheme(THEMES[themeIdx]);
+  });
+}
+
+if (zenBtn) {
+  zenBtn.addEventListener('click', () => {
+    setZenMode(!document.body.classList.contains('is-zen'));
+  });
+}
+
+/* Lively Wallpaper Customizer Hook */
+window.livelyPropertyListener = function (name, val) {
+  if (name === 'theme') {
+    applyTheme(THEMES[Number(val)] || 'phosphor');
+  }
+  if (name === 'zenMode') {
+    setZenMode(Boolean(val));
+  }
+};
 const cmdTotalEl = document.getElementById('cmdTotal');
 const tooltipEl = document.getElementById('tooltip');
 const tooltipCmd = document.getElementById('tooltipCmd');
@@ -542,7 +590,20 @@ function createPane(cat) {
 
     const arg = document.createElement('span');
     arg.className = 'arg';
-    arg.textContent = item.ex.replace(item.cmd, '').trim() || `# ${item.desc.slice(0, 32)}`;
+    const rawArg = item.ex.replace(item.cmd, '').trim() || `# ${item.desc.slice(0, 32)}`;
+    rawArg.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      const span = document.createElement('span');
+      if (/^--?[A-Za-z0-9]/.test(part)) {
+        span.className = 'tok-flag';
+      } else if (/^["'].*["']$/.test(part)) {
+        span.className = 'tok-str';
+      } else if (part.includes('/') || part.startsWith('~') || part.startsWith('$')) {
+        span.className = 'tok-path';
+      }
+      span.textContent = part;
+      arg.appendChild(span);
+    });
 
     btn.appendChild(ln);
     btn.appendChild(kw);
@@ -579,11 +640,30 @@ function createAsciiPane() {
      / /\\ \\
     / /  \\ \\
    / /    \\ \\
-  /_/      \\_\\</div><div class="sys-kv">OS:     <span>Linux 4K Reference</span>
-Shell:  <span>bash / zsh</span>
-WM:     <span>tmux-matrix</span>
+  /_/      \\_\\</div><div class="sys-kv">Clock:  <span id="liveClock">--:--:--</span>
 Res:    <span>3840x2160</span>
-Mode:   <span>interactive-hover</span></div>`;
+Mode:   <span>interactive-hover</span></div><div class="spotlight"><span class="spotlight-label">SPOTLIGHT:</span> <span id="spotlightText">Loading...</span></div>`;
+
+  const clockEl = box.querySelector('#liveClock');
+  const spotlightEl = box.querySelector('#spotlightText');
+  const allCmds = CATEGORIES.flatMap((c) => c.commands);
+
+  function updateClock() {
+    if (clockEl) {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour12: false });
+    }
+  }
+  function updateSpotlight() {
+    if (spotlightEl && allCmds.length) {
+      const pick = allCmds[Math.floor(Math.random() * allCmds.length)];
+      spotlightEl.textContent = `${pick.cmd} — ${pick.desc}`;
+    }
+  }
+  updateClock();
+  updateSpotlight();
+  setInterval(updateClock, 1000);
+  setInterval(updateSpotlight, 12000);
+
   return box;
 }
 
@@ -723,24 +803,27 @@ function createZipBlob(files) {
 
 livelyBtn.addEventListener('click', async () => {
   try {
-    const [htmlRes, cssRes, jsRes, livelyRes] = await Promise.all([
+    const [htmlRes, cssRes, jsRes, livelyRes, propsRes] = await Promise.all([
       fetch('index.html'),
       fetch('styles.css'),
       fetch('app.js'),
-      fetch('LivelyInfo.json')
+      fetch('LivelyInfo.json'),
+      fetch('LivelyProperties.json')
     ]);
-    const [htmlText, cssText, jsText, livelyText] = await Promise.all([
+    const [htmlText, cssText, jsText, livelyText, propsText] = await Promise.all([
       htmlRes.text(),
       cssRes.text(),
       jsRes.text(),
-      livelyRes.text()
+      livelyRes.text(),
+      propsRes.text()
     ]);
 
     const blob = createZipBlob([
       { name: 'index.html', content: htmlText },
       { name: 'styles.css', content: cssText },
       { name: 'app.js', content: jsText },
-      { name: 'LivelyInfo.json', content: livelyText }
+      { name: 'LivelyInfo.json', content: livelyText },
+      { name: 'LivelyProperties.json', content: propsText }
     ]);
 
     const url = URL.createObjectURL(blob);
@@ -938,12 +1021,16 @@ exportBtn.addEventListener('click', () => {
     frame += 1;
     ctx.clearRect(0, 0, width, height);
 
+    const styles = getComputedStyle(document.documentElement);
+    const pRgb = styles.getPropertyValue('--particle-rgb').trim() || '86, 211, 100';
+    const altRgb = styles.getPropertyValue('--particle-alt-rgb').trim() || '88, 166, 255';
+
     // Subtle cursor / idle ambient glow
     const glowX = mouse.x > 0 ? mouse.x : width * (0.5 + 0.25 * Math.sin(frame * 0.008));
     const glowY = mouse.y > 0 ? mouse.y : height * (0.5 + 0.2 * Math.cos(frame * 0.006));
     const grad = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, 420);
-    grad.addColorStop(0, 'rgba(63, 185, 80, 0.22)');
-    grad.addColorStop(0.5, 'rgba(88, 166, 255, 0.09)');
+    grad.addColorStop(0, `rgba(${pRgb}, 0.22)`);
+    grad.addColorStop(0.5, `rgba(${altRgb}, 0.09)`);
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
@@ -959,11 +1046,11 @@ exportBtn.addEventListener('click', () => {
       if (frame % 14 === 0 && Math.random() > 0.6) {
         s.char = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
       }
-      ctx.fillStyle = 'rgba(86, 211, 100, 0.48)';
+      ctx.fillStyle = `rgba(${pRgb}, 0.48)`;
       ctx.fillText(s.char, s.x, s.y);
-      ctx.fillStyle = 'rgba(63, 185, 80, 0.24)';
+      ctx.fillStyle = `rgba(${pRgb}, 0.24)`;
       ctx.fillText(s.char, s.x, s.y - 18);
-      ctx.fillStyle = 'rgba(63, 185, 80, 0.1)';
+      ctx.fillStyle = `rgba(${pRgb}, 0.1)`;
       ctx.fillText(s.char, s.x, s.y - 36);
     });
 
@@ -978,9 +1065,10 @@ exportBtn.addEventListener('click', () => {
       if (p.y < 0) p.y = height;
       if (p.y > height) p.y = 0;
 
+      const nodeRgb = p.hue === '86, 211, 100' ? pRgb : altRgb;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * 1.3, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.hue}, 0.55)`;
+      ctx.fillStyle = `rgba(${nodeRgb}, 0.55)`;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j += 1) {
@@ -992,7 +1080,7 @@ exportBtn.addEventListener('click', () => {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(86, 211, 100, ${(1 - dist / 160) * 0.28})`;
+          ctx.strokeStyle = `rgba(${pRgb}, ${(1 - dist / 160) * 0.28})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }

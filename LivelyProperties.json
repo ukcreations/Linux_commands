@@ -1,0 +1,19 @@
+{
+  "theme": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Color Theme",
+    "items": [
+      "Phosphor Matrix",
+      "Tokyo Night",
+      "Catppuccin Mocha",
+      "Gruvbox Dark",
+      "Nord"
+    ]
+  },
+  "zenMode": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Zen Wallpaper Mode (Hide Controls Until Hover)"
+  }
+}

@@ -1,12 +1,11 @@
-/* Hallmark · v2.0.0 | theme: phosphor-tmux (custom 4K tiling terminal) | genre: technical
- * Critique: Dense 4K (3840x2160) tiling-terminal wallpaper inspired by unixporn tmux/vim splits.
- * Tokenized :root, 1px hairline pane dividers, phosphor green/cyan/amber syntax palette. */
+/* Hallmark · v2.0.0 | theme: multi-theme tmux (phosphor, tokyo, catppuccin, gruvbox, nord) | genre: technical
+ * Critique: 4K tiling-terminal wallpaper with focused-pane glow, Vim syntax tokens, Zen mode, and live clock widget. */
 
 :root {
   --bg-void: #030504;
-  --bg-pane: #060907;
+  --bg-pane: rgba(6, 9, 7, 0.42);
   --bg-bar: #0a0f0c;
-  --bg-hover: #102016;
+  --bg-hover: rgba(20, 44, 28, 0.78);
   --bg-tooltip: #080d0a;
 
   --border-pane: #16241b;
@@ -26,8 +25,95 @@
   --text-rose: #f85149;
   --text-violet: #bc8cff;
 
+  --particle-rgb: 86, 211, 100;
+  --particle-alt-rgb: 88, 166, 255;
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 100ms;
+  --duration-fast: 120ms;
+}
+
+:root[data-theme='tokyo'] {
+  --bg-void: #13141c;
+  --bg-pane: rgba(26, 27, 38, 0.56);
+  --bg-bar: #16161e;
+  --bg-hover: rgba(41, 46, 66, 0.82);
+  --bg-tooltip: #1a1b26;
+  --border-pane: #292e42;
+  --border-active: #7aa2f7;
+  --text-main: #c0caf5;
+  --text-dim: #565f89;
+  --text-comment: #737aa2;
+  --text-green: #9ece6a;
+  --text-bright-green: #73daca;
+  --text-cyan: #7aa2f7;
+  --text-amber: #e0af68;
+  --text-rose: #f7768e;
+  --text-violet: #bb9af7;
+  --particle-rgb: 122, 162, 247;
+  --particle-alt-rgb: 187, 154, 247;
+}
+
+:root[data-theme='catppuccin'] {
+  --bg-void: #181825;
+  --bg-pane: rgba(30, 30, 46, 0.56);
+  --bg-bar: #11111b;
+  --bg-hover: rgba(49, 50, 68, 0.82);
+  --bg-tooltip: #1e1e2e;
+  --border-pane: #313244;
+  --border-active: #a6e3a1;
+  --text-main: #cdd6f4;
+  --text-dim: #6c7086;
+  --text-comment: #7f849c;
+  --text-green: #a6e3a1;
+  --text-bright-green: #94e2d5;
+  --text-cyan: #89b4fa;
+  --text-amber: #f9e2af;
+  --text-rose: #f38ba8;
+  --text-violet: #cba6f7;
+  --particle-rgb: 166, 227, 161;
+  --particle-alt-rgb: 203, 166, 247;
+}
+
+:root[data-theme='gruvbox'] {
+  --bg-void: #17191a;
+  --bg-pane: rgba(29, 32, 33, 0.58);
+  --bg-bar: #1d2021;
+  --bg-hover: rgba(60, 56, 54, 0.85);
+  --bg-tooltip: #282828;
+  --border-pane: #3c3836;
+  --border-active: #b8bb26;
+  --text-main: #ebdbb2;
+  --text-dim: #7c6f64;
+  --text-comment: #928374;
+  --text-green: #b8bb26;
+  --text-bright-green: #8ec07c;
+  --text-cyan: #83a598;
+  --text-amber: #fabd2f;
+  --text-rose: #fb4934;
+  --text-violet: #d3869b;
+  --particle-rgb: 250, 189, 47;
+  --particle-alt-rgb: 184, 187, 38;
+}
+
+:root[data-theme='nord'] {
+  --bg-void: #242933;
+  --bg-pane: rgba(46, 52, 64, 0.56);
+  --bg-bar: #2e3440;
+  --bg-hover: rgba(67, 76, 94, 0.82);
+  --bg-tooltip: #2e3440;
+  --border-pane: #3b4252;
+  --border-active: #88c0d0;
+  --text-main: #eceff4;
+  --text-dim: #616e88;
+  --text-comment: #7b88a1;
+  --text-green: #a3be8c;
+  --text-bright-green: #8fbcbb;
+  --text-cyan: #88c0d0;
+  --text-amber: #ebcb8b;
+  --text-rose: #bf616a;
+  --text-violet: #b48ead;
+  --particle-rgb: 136, 192, 208;
+  --particle-alt-rgb: 163, 190, 140;
 }
 
 *,
@@ -50,7 +136,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle CRT scanline texture */
 body::after {
   content: '';
   position: fixed;
@@ -59,7 +144,7 @@ body::after {
     to bottom,
     transparent 0px,
     transparent 2px,
-    rgba(0, 0, 0, 0.18) 3px
+    rgba(0, 0, 0, 0.16) 3px
   );
   pointer-events: none;
   z-index: 40;
@@ -102,7 +187,23 @@ body::after {
 .wm-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wm-right {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+body.is-zen .wm-right {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.is-zen .wm-bar:hover .wm-right,
+body.is-zen .wm-bar:focus-within .wm-right {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .wm-tag {
@@ -130,10 +231,6 @@ body::after {
   }
 }
 
-.wm-muted {
-  color: var(--text-dim);
-}
-
 .wm-search {
   background: var(--bg-void);
   border: 1px solid var(--border-pane);
@@ -141,7 +238,7 @@ body::after {
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 2px 8px;
-  width: 210px;
+  width: 185px;
 }
 
 .wm-search::placeholder {
@@ -158,10 +255,12 @@ body::after {
   border: 1px solid var(--border-pane);
   color: var(--text-cyan);
   font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 2px 10px;
+  font-size: 10.5px;
+  padding: 2px 8px;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .wm-btn:hover {
@@ -174,7 +273,7 @@ body::after {
   outline-offset: 1px;
 }
 
-/* Tiling Panes Grid (6 columns on 4K/desktop, responsive down) */
+/* Tiling Panes Grid */
 .tmux-grid {
   flex: 1;
   display: grid;
@@ -214,14 +313,25 @@ body::after {
 .pane {
   display: flex;
   flex-direction: column;
+  border: 1px solid transparent;
   border-bottom: 1px solid var(--border-pane);
   padding: 6px 8px 8px;
   flex: 1;
-  background: rgba(6, 9, 7, 0.42);
+  background: var(--bg-pane);
+  backdrop-filter: blur(4px);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .pane:last-child {
-  border-bottom: none;
+  border-bottom-color: transparent;
+}
+
+.pane:hover,
+.pane:focus-within {
+  border-color: var(--pane-accent, var(--border-active));
+  box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.03);
 }
 
 .pane-head {
@@ -244,7 +354,6 @@ body::after {
   color: var(--text-dim);
 }
 
-/* Code / Command Lines with Vim Line Numbers */
 .code-lines {
   display: flex;
   flex-direction: column;
@@ -265,7 +374,9 @@ body::after {
   font-size: 11.5px;
   line-height: 1.38;
   width: 100%;
-  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .cmd-line:hover,
@@ -299,33 +410,57 @@ body::after {
   white-space: nowrap;
 }
 
-.cmd-line:hover .arg,
-.cmd-line:focus-visible .arg {
-  color: var(--text-main);
+.tok-flag {
+  color: var(--text-amber);
 }
 
-/* ASCII / System Info Pane (Bottom Right) */
+.tok-str {
+  color: var(--text-rose);
+}
+
+.tok-path {
+  color: var(--text-cyan);
+}
+
+/* Live Bottom-Right ASCII & Telemetry Pane */
 .ascii-pane {
   padding: 10px 12px;
-  background: var(--bg-void);
+  background: var(--bg-pane);
+  backdrop-filter: blur(4px);
   color: var(--text-green);
   font-size: 10.5px;
-  line-height: 1.25;
-  white-space: pre;
+  line-height: 1.3;
+  white-space: pre-wrap;
   overflow: hidden;
+  border-top: 1px solid var(--border-pane);
 }
 
 .ascii-art {
   color: var(--text-bright-green);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+  white-space: pre;
 }
 
 .sys-kv {
   color: var(--text-comment);
+  white-space: pre;
+  margin-bottom: 8px;
 }
 
 .sys-kv span {
   color: var(--text-cyan);
+}
+
+.spotlight {
+  border-top: 1px dashed var(--border-pane);
+  padding-top: 6px;
+  color: var(--text-main);
+  font-size: 10.5px;
+}
+
+.spotlight-label {
+  color: var(--text-amber);
+  font-weight: 700;
 }
 
 /* Bottom Tmux Statusline */
@@ -362,7 +497,9 @@ body::after {
   pointer-events: none;
   opacity: 0;
   transform: translateY(4px);
-  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
 }
 
@@ -421,7 +558,9 @@ body::after {
   opacity: 0;
   transform: translateY(6px);
   pointer-events: none;
-  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .toast.is-visible {
@@ -430,11 +569,14 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-canvas {
+  .bg-canvas,
+  .wm-cursor {
     display: none;
   }
 
   .wm-btn,
+  .wm-right,
+  .pane,
   .cmd-line,
   .tooltip,
   .toast {
