@@ -16,10 +16,19 @@ const CATEGORIES = [
       { cmd: 'touch', desc: 'Create an empty file or update its access/modification timestamps.', ex: 'touch .env' },
       { cmd: 'ln', desc: 'Create hard or symbolic (soft) links between files.', ex: 'ln -s /opt/app/bin /usr/local/bin/app' },
       { cmd: 'find', desc: 'Search for files and directories by name, size, time, or type.', ex: 'find . -name "*.log" -mtime -7' },
+      { cmd: 'locate', desc: 'Find files quickly using a prebuilt filename database.', ex: 'locate nginx.conf' },
+      { cmd: 'updatedb', desc: 'Update the database used by locate.', ex: 'sudo updatedb' },
       { cmd: 'tree', desc: 'Display directory structure as an indented tree.', ex: 'tree -L 2 -a' },
       { cmd: 'stat', desc: 'Display detailed file or filesystem status (inodes, blocks, times).', ex: 'stat config.yaml' },
       { cmd: 'file', desc: 'Determine a file’s type by inspecting its contents.', ex: 'file /usr/bin/python3' },
-      { cmd: 'realpath', desc: 'Resolve and print the absolute canonical path of a file.', ex: 'realpath ./script.sh' }
+      { cmd: 'basename', desc: 'Strip directory and suffix from filenames.', ex: 'basename /usr/local/bin/node' },
+      { cmd: 'dirname', desc: 'Strip last component from file name.', ex: 'dirname /etc/nginx/nginx.conf' },
+      { cmd: 'realpath', desc: 'Resolve and print the absolute canonical path of a file.', ex: 'realpath ./script.sh' },
+      { cmd: 'readlink', desc: 'Print resolved symbolic links or canonical file names.', ex: 'readlink -f /usr/bin/python' },
+      { cmd: 'which', desc: 'Locate a command binary in $PATH.', ex: 'which git' },
+      { cmd: 'whereis', desc: 'Locate binary, source, and manual page files for a command.', ex: 'whereis python3' },
+      { cmd: 'shred', desc: 'Overwrite a file repeatedly to hide its contents before deleting.', ex: 'shred -u secret.txt' },
+      { cmd: 'install', desc: 'Copy files and set attributes/permissions in one step.', ex: 'install -m 755 script.sh /usr/local/bin/' }
     ]
   },
   {
@@ -29,7 +38,9 @@ const CATEGORIES = [
     hex: '#34d399',
     commands: [
       { cmd: 'cat', desc: 'Concatenate and print file contents to standard output.', ex: 'cat /etc/hosts' },
+      { cmd: 'tac', desc: 'Concatenate and print files in reverse (last line first).', ex: 'tac app.log' },
       { cmd: 'less', desc: 'View file contents one page at a time with search and scroll.', ex: 'less +G app.log' },
+      { cmd: 'more', desc: 'Basic pager for viewing text one screen at a time.', ex: 'more README.md' },
       { cmd: 'head', desc: 'Output the first N lines of a file (default 10).', ex: 'head -n 20 data.csv' },
       { cmd: 'tail', desc: 'Output the last N lines of a file; -f follows live updates.', ex: 'tail -f /var/log/syslog' },
       { cmd: 'grep', desc: 'Search text using regular expressions.', ex: 'grep -rn "ERROR" ./logs' },
@@ -37,41 +48,53 @@ const CATEGORIES = [
       { cmd: 'sed', desc: 'Stream editor for filtering and transforming text.', ex: 'sed -i "s/foo/bar/g" file.txt' },
       { cmd: 'awk', desc: 'Pattern scanning and column-based text processing language.', ex: "awk '{print $1, $3}' access.log" },
       { cmd: 'cut', desc: 'Extract specific columns or byte ranges from each line.', ex: 'cut -d: -f1 /etc/passwd' },
+      { cmd: 'paste', desc: 'Merge lines of files side by side.', ex: 'paste file1.txt file2.txt' },
+      { cmd: 'join', desc: 'Join lines of two files on a common field.', ex: 'join a.txt b.txt' },
       { cmd: 'sort', desc: 'Sort lines of text alphabetically or numerically.', ex: 'sort -nr counts.txt' },
       { cmd: 'uniq', desc: 'Filter or count repeated adjacent lines (usually after sort).', ex: 'sort ips.txt | uniq -c' },
       { cmd: 'wc', desc: 'Count lines, words, and bytes in files or streams.', ex: 'wc -l *.py' },
       { cmd: 'tr', desc: 'Translate or delete characters from standard input.', ex: "tr 'a-z' 'A-Z' < file.txt" },
       { cmd: 'diff', desc: 'Compare files line by line.', ex: 'diff -u old.conf new.conf' },
+      { cmd: 'comm', desc: 'Compare two sorted files line by line.', ex: 'comm -12 a.txt b.txt' },
       { cmd: 'tee', desc: 'Read from stdin and write to both stdout and files.', ex: 'make | tee build.log' },
       { cmd: 'jq', desc: 'Lightweight command-line JSON processor.', ex: 'jq ".items[0].name" data.json' },
-      { cmd: 'xargs', desc: 'Build and execute command lines from standard input.', ex: 'find . -name "*.tmp" | xargs rm' }
+      { cmd: 'xargs', desc: 'Build and execute command lines from standard input.', ex: 'find . -name "*.tmp" | xargs rm' },
+      { cmd: 'rev', desc: 'Reverse lines characterwise.', ex: 'echo "linux" | rev' },
+      { cmd: 'fold', desc: 'Wrap each input line to fit in specified width.', ex: 'fold -w 80 -s notes.txt' },
+      { cmd: 'column', desc: 'Format input into neat aligned columns.', ex: 'cat data.csv | column -t -s,' }
     ]
   },
   {
     id: 'process',
-    name: 'Processes & Jobs',
+    name: 'Processes & Performance',
     color: 'var(--accent-process)',
     hex: '#fbbf24',
     commands: [
       { cmd: 'ps', desc: 'Report a snapshot of current running processes.', ex: 'ps aux | grep node' },
       { cmd: 'top', desc: 'Display real-time system summary and running processes.', ex: 'top -o %MEM' },
       { cmd: 'htop', desc: 'Interactive process viewer with CPU/memory bars and tree view.', ex: 'htop' },
+      { cmd: 'btop', desc: 'Modern resource monitor for CPU, memory, disks, and network.', ex: 'btop' },
       { cmd: 'kill', desc: 'Send a signal (default TERM) to a process by PID.', ex: 'kill -9 14820' },
       { cmd: 'pkill', desc: 'Signal processes based on name or attributes.', ex: 'pkill -f python3' },
+      { cmd: 'pgrep', desc: 'Look up processes based on name and return their PIDs.', ex: 'pgrep -a nginx' },
       { cmd: 'killall', desc: 'Terminate all processes matching a given name.', ex: 'killall nginx' },
       { cmd: 'bg', desc: 'Resume a suspended job in the background.', ex: 'bg %1' },
       { cmd: 'fg', desc: 'Bring a background job to the foreground.', ex: 'fg %1' },
       { cmd: 'jobs', desc: 'List active jobs in the current shell session.', ex: 'jobs -l' },
       { cmd: 'nohup', desc: 'Run a command immune to hangups after terminal exit.', ex: 'nohup ./server.sh &' },
       { cmd: 'nice', desc: 'Run a program with modified scheduling priority.', ex: 'nice -n 10 ./heavy_task' },
+      { cmd: 'renice', desc: 'Alter priority of already running processes.', ex: 'sudo renice -n -5 -p 1234' },
       { cmd: 'watch', desc: 'Execute a program periodically and show output fullscreen.', ex: 'watch -n 2 df -h' },
       { cmd: 'lsof', desc: 'List open files and the processes using them (including sockets).', ex: 'lsof -i :8080' },
-      { cmd: 'time', desc: 'Measure real, user, and sys execution time of a command.', ex: 'time npm run build' }
+      { cmd: 'strace', desc: 'Trace system calls and signals of a process.', ex: 'strace -p 1234' },
+      { cmd: 'time', desc: 'Measure real, user, and sys execution time of a command.', ex: 'time npm run build' },
+      { cmd: 'timeout', desc: 'Run a command with a time limit.', ex: 'timeout 10s ./slow_script.sh' },
+      { cmd: 'pstree', desc: 'Display running processes as a tree.', ex: 'pstree -p' }
     ]
   },
   {
     id: 'network',
-    name: 'Networking',
+    name: 'Networking & Remote',
     color: 'var(--accent-network)',
     hex: '#a78bfa',
     commands: [
@@ -82,12 +105,19 @@ const CATEGORIES = [
       { cmd: 'wget', desc: 'Non-interactive network downloader for files and mirrors.', ex: 'wget -c https://example.com/file.iso' },
       { cmd: 'ssh', desc: 'Open an encrypted remote shell session.', ex: 'ssh -i ~/.ssh/id_ed25519 user@host' },
       { cmd: 'scp', desc: 'Securely copy files between hosts over SSH.', ex: 'scp app.tar.gz user@host:/tmp/' },
+      { cmd: 'sftp', desc: 'Interactive file transfer program over SSH.', ex: 'sftp user@host' },
       { cmd: 'rsync', desc: 'Fast, incremental file synchronization locally or over SSH.', ex: 'rsync -avz --progress src/ host:/dst/' },
       { cmd: 'dig', desc: 'Query DNS servers for A, AAAA, MX, TXT, and NS records.', ex: 'dig +short example.com' },
+      { cmd: 'nslookup', desc: 'Query Internet name servers interactively.', ex: 'nslookup example.com' },
+      { cmd: 'host', desc: 'Simple DNS lookup utility.', ex: 'host -t MX gmail.com' },
       { cmd: 'traceroute', desc: 'Print the route packets take to a network host.', ex: 'traceroute 8.8.8.8' },
+      { cmd: 'mtr', desc: 'Combines ping and traceroute into a live network diagnostic tool.', ex: 'mtr 1.1.1.1' },
       { cmd: 'nc', desc: 'Netcat: read and write data across TCP/UDP connections.', ex: 'nc -zv localhost 5432' },
-      { cmd: 'ufw', desc: 'Uncomplicated Firewall: manage netfilter rules easily.', ex: 'sudo ufw allow 443/tcp' },
-      { cmd: 'nmcli', desc: 'Command-line client for NetworkManager.', ex: 'nmcli device wifi list' }
+      { cmd: 'nmap', desc: 'Network exploration tool and security/port scanner.', ex: 'nmap -sV 192.168.1.0/24' },
+      { cmd: 'tcpdump', desc: 'Capture and analyze network packets on an interface.', ex: 'sudo tcpdump -i eth0 port 80' },
+      { cmd: 'nmcli', desc: 'Command-line client for NetworkManager.', ex: 'nmcli device wifi list' },
+      { cmd: 'ethtool', desc: 'Query or control network driver and hardware settings.', ex: 'ethtool eth0' },
+      { cmd: 'arp', desc: 'Manipulate or display the system ARP cache.', ex: 'arp -a' }
     ]
   },
   {
@@ -98,15 +128,22 @@ const CATEGORIES = [
     commands: [
       { cmd: 'chmod', desc: 'Change file mode bits (read, write, execute permissions).', ex: 'chmod +x deploy.sh' },
       { cmd: 'chown', desc: 'Change file owner and group.', ex: 'sudo chown -R www-data:www-data /var/www' },
+      { cmd: 'chgrp', desc: 'Change group ownership of files.', ex: 'chgrp developers project/' },
       { cmd: 'sudo', desc: 'Execute a command as another user (typically root).', ex: 'sudo apt update' },
       { cmd: 'su', desc: 'Switch user identity or open a login shell as another user.', ex: 'su - postgres' },
       { cmd: 'whoami', desc: 'Print the effective username of the current user.', ex: 'whoami' },
       { cmd: 'id', desc: 'Print user and group IDs (UID, GID, groups).', ex: 'id' },
+      { cmd: 'groups', desc: 'Print the groups a user is in.', ex: 'groups $USER' },
       { cmd: 'useradd', desc: 'Create a new user account.', ex: 'sudo useradd -m -s /bin/bash dev' },
       { cmd: 'usermod', desc: 'Modify a user account (e.g., add to docker group).', ex: 'sudo usermod -aG docker $USER' },
+      { cmd: 'userdel', desc: 'Delete a user account and optionally their home directory.', ex: 'sudo userdel -r olduser' },
+      { cmd: 'groupadd', desc: 'Create a new group.', ex: 'sudo groupadd devops' },
       { cmd: 'passwd', desc: 'Update a user’s authentication password.', ex: 'passwd' },
+      { cmd: 'chage', desc: 'Change user password expiry information.', ex: 'sudo chage -l $USER' },
       { cmd: 'umask', desc: 'Set default permission mask for newly created files.', ex: 'umask 022' },
-      { cmd: 'who', desc: 'Show who is currently logged into the system.', ex: 'who -a' }
+      { cmd: 'who', desc: 'Show who is currently logged into the system.', ex: 'who -a' },
+      { cmd: 'w', desc: 'Show who is logged on and what they are doing.', ex: 'w' },
+      { cmd: 'last', desc: 'Show listing of last logged in users.', ex: 'last -n 10' }
     ]
   },
   {
@@ -118,13 +155,20 @@ const CATEGORIES = [
       { cmd: 'df', desc: 'Report filesystem disk space usage.', ex: 'df -hT' },
       { cmd: 'du', desc: 'Estimate file and directory space usage.', ex: 'du -sh * | sort -h' },
       { cmd: 'lsblk', desc: 'List block devices (disks, partitions, mountpoints).', ex: 'lsblk -f' },
+      { cmd: 'blkid', desc: 'Locate and print block device attributes (UUID, TYPE).', ex: 'sudo blkid' },
       { cmd: 'mount', desc: 'Mount a filesystem to a directory.', ex: 'sudo mount /dev/sdb1 /mnt/data' },
       { cmd: 'umount', desc: 'Unmount a mounted filesystem.', ex: 'sudo umount /mnt/data' },
+      { cmd: 'findmnt', desc: 'List all mounted filesystems in a tree.', ex: 'findmnt' },
       { cmd: 'fdisk', desc: 'Manipulate disk partition tables.', ex: 'sudo fdisk -l' },
+      { cmd: 'parted', desc: 'Partition manipulation program supporting GPT and MBR.', ex: 'sudo parted -l' },
       { cmd: 'mkfs', desc: 'Build a Linux filesystem on a device.', ex: 'sudo mkfs.ext4 /dev/sdb1' },
+      { cmd: 'fsck', desc: 'Check and repair a Linux filesystem.', ex: 'sudo fsck /dev/sdb1' },
       { cmd: 'dd', desc: 'Convert and copy raw data blocks (disk images, USBs).', ex: 'sudo dd if=os.iso of=/dev/sdb bs=4M status=progress' },
       { cmd: 'free', desc: 'Display amount of free and used memory and swap.', ex: 'free -h' },
-      { cmd: 'vmstat', desc: 'Report virtual memory, processes, and CPU activity.', ex: 'vmstat 1 5' }
+      { cmd: 'vmstat', desc: 'Report virtual memory, processes, and CPU activity.', ex: 'vmstat 1 5' },
+      { cmd: 'iostat', desc: 'Report CPU and input/output statistics for devices.', ex: 'iostat -xz 1' },
+      { cmd: 'swapon', desc: 'Enable devices and files for paging and swapping.', ex: 'swapon --show' },
+      { cmd: 'sync', desc: 'Flush filesystem buffers to disk.', ex: 'sync' }
     ]
   },
   {
@@ -135,10 +179,14 @@ const CATEGORIES = [
     commands: [
       { cmd: 'tar', desc: 'Create, inspect, or extract tape archives (.tar, .tar.gz).', ex: 'tar -czvf backup.tar.gz ./data' },
       { cmd: 'gzip', desc: 'Compress or expand files using Lempel-Ziv coding.', ex: 'gzip -k app.log' },
+      { cmd: 'gunzip', desc: 'Decompress .gz files.', ex: 'gunzip app.log.gz' },
+      { cmd: 'zcat', desc: 'Print compressed .gz file contents without extracting.', ex: 'zcat syslog.2.gz | grep err' },
       { cmd: 'zip', desc: 'Package and compress files into a .zip archive.', ex: 'zip -r dist.zip dist/' },
       { cmd: 'unzip', desc: 'List, test, and extract compressed files from a .zip.', ex: 'unzip archive.zip -d ./out' },
       { cmd: 'xz', desc: 'High-ratio compression/decompression utility.', ex: 'xz -d image.img.xz' },
-      { cmd: 'zcat', desc: 'Print compressed .gz file contents without extracting.', ex: 'zcat syslog.2.gz | grep err' }
+      { cmd: 'bzip2', desc: 'Block-sorting file compressor (.bz2).', ex: 'bzip2 -dk file.bz2' },
+      { cmd: '7z', desc: 'High-compression archiver supporting 7z, zip, tar, rar.', ex: '7z x archive.7z' },
+      { cmd: 'zstd', desc: 'Fast real-time compression algorithm by Meta.', ex: 'zstd -d archive.tar.zst' }
     ]
   },
   {
@@ -149,32 +197,98 @@ const CATEGORIES = [
     commands: [
       { cmd: 'systemctl', desc: 'Control the systemd system and service manager.', ex: 'sudo systemctl restart nginx' },
       { cmd: 'journalctl', desc: 'Query and display logs from the systemd journal.', ex: 'journalctl -u docker -f' },
+      { cmd: 'systemd-analyze', desc: 'Analyze system boot-up performance.', ex: 'systemd-analyze blame' },
       { cmd: 'dmesg', desc: 'Print or control the kernel ring buffer messages.', ex: 'dmesg -T | tail -n 30' },
       { cmd: 'uname', desc: 'Print system and kernel information.', ex: 'uname -a' },
       { cmd: 'hostnamectl', desc: 'Query and change the system hostname.', ex: 'hostnamectl' },
       { cmd: 'timedatectl', desc: 'Query and change system clock and timezone settings.', ex: 'timedatectl status' },
+      { cmd: 'localectl', desc: 'Query and change system locale and keyboard layout.', ex: 'localectl status' },
       { cmd: 'uptime', desc: 'Show how long the system has been running and load averages.', ex: 'uptime' },
+      { cmd: 'sysctl', desc: 'Configure kernel parameters at runtime.', ex: 'sysctl -a | grep ip_forward' },
+      { cmd: 'lsmod', desc: 'Show the status of modules in the Linux Kernel.', ex: 'lsmod | grep nvidia' },
+      { cmd: 'modprobe', desc: 'Add and remove modules from the Linux Kernel.', ex: 'sudo modprobe wireguard' },
       { cmd: 'reboot', desc: 'Reboot the machine cleanly.', ex: 'sudo reboot' },
       { cmd: 'shutdown', desc: 'Halt, power-off, or reboot the machine.', ex: 'sudo shutdown -h now' }
     ]
   },
   {
+    id: 'security',
+    name: 'Security & Crypto',
+    color: 'var(--accent-perms)',
+    hex: '#fb7185',
+    commands: [
+      { cmd: 'ufw', desc: 'Uncomplicated Firewall: manage netfilter rules easily.', ex: 'sudo ufw allow 443/tcp' },
+      { cmd: 'iptables', desc: 'Administration tool for IPv4 packet filtering and NAT.', ex: 'sudo iptables -L -n -v' },
+      { cmd: 'nft', desc: 'Modern Linux packet classification framework (nftables).', ex: 'sudo nft list ruleset' },
+      { cmd: 'openssl', desc: 'Cryptography and SSL/TLS toolkit.', ex: 'openssl rand -hex 32' },
+      { cmd: 'ssh-keygen', desc: 'Generate, manage, and convert authentication keys for SSH.', ex: 'ssh-keygen -t ed25519' },
+      { cmd: 'ssh-copy-id', desc: 'Install your public key on a remote server’s authorized_keys.', ex: 'ssh-copy-id user@host' },
+      { cmd: 'gpg', desc: 'OpenPGP encryption and signing tool.', ex: 'gpg --decrypt secret.gpg' },
+      { cmd: 'sha256sum', desc: 'Compute and check SHA256 message digests.', ex: 'sha256sum ubuntu.iso' },
+      { cmd: 'md5sum', desc: 'Compute and check MD5 message digests.', ex: 'md5sum file.tar.gz' },
+      { cmd: 'base64', desc: 'Encode or decode data in Base64.', ex: 'echo "hello" | base64' },
+      { cmd: 'fail2ban-client', desc: 'Control Fail2Ban intrusion prevention service.', ex: 'sudo fail2ban-client status sshd' }
+    ]
+  },
+  {
+    id: 'shell',
+    name: 'Shell & Scripting',
+    color: 'var(--accent-files)',
+    hex: '#38bdf8',
+    commands: [
+      { cmd: 'echo', desc: 'Display a line of text or variable value.', ex: 'echo $PATH' },
+      { cmd: 'printf', desc: 'Format and print data (more portable than echo).', ex: 'printf "%s\\n" "$USER"' },
+      { cmd: 'export', desc: 'Set environment variables for child processes.', ex: 'export NODE_ENV=production' },
+      { cmd: 'env', desc: 'Display or run a program in a modified environment.', ex: 'env | sort' },
+      { cmd: 'alias', desc: 'Create a shortcut for a command.', ex: "alias ll='ls -lah'" },
+      { cmd: 'source', desc: 'Execute commands from a file in the current shell.', ex: 'source ~/.bashrc' },
+      { cmd: 'history', desc: 'Display or manipulate the command history list.', ex: 'history | grep docker' },
+      { cmd: 'clear', desc: 'Clear the terminal screen.', ex: 'clear' },
+      { cmd: 'xclip', desc: 'Command line interface to X11 clipboard.', ex: 'cat key.pub | xclip -sel clip' },
+      { cmd: 'sleep', desc: 'Delay for a specified amount of time.', ex: 'sleep 5' },
+      { cmd: 'date', desc: 'Print or set the system date and time.', ex: 'date -u +"%Y-%m-%dT%H:%M:%SZ"' },
+      { cmd: 'cal', desc: 'Display a calendar in the terminal.', ex: 'cal -3' },
+      { cmd: 'bc', desc: 'An arbitrary precision calculator language.', ex: 'echo "scale=2; 22/7" | bc' },
+      { cmd: 'man', desc: 'Display the built-in reference manual for any command.', ex: 'man rsync' },
+      { cmd: 'apropos', desc: 'Search manual page names and descriptions by keyword.', ex: 'apropos firewall' }
+    ]
+  },
+  {
+    id: 'hardware',
+    name: 'Hardware & Diagnostics',
+    color: 'var(--accent-storage)',
+    hex: '#2dd4bf',
+    commands: [
+      { cmd: 'lscpu', desc: 'Display information about the CPU architecture.', ex: 'lscpu' },
+      { cmd: 'lshw', desc: 'List detailed hardware configuration of the machine.', ex: 'sudo lshw -short' },
+      { cmd: 'lspci', desc: 'List all PCI devices (GPUs, network cards, controllers).', ex: 'lspci -nnk' },
+      { cmd: 'lsusb', desc: 'List USB buses and connected devices.', ex: 'lsusb' },
+      { cmd: 'dmidecode', desc: 'Dump computer’s DMI/SMBIOS table (BIOS, RAM, serials).', ex: 'sudo dmidecode -t memory' },
+      { cmd: 'sensors', desc: 'Print hardware temperature and fan speed readings.', ex: 'sensors' },
+      { cmd: 'inxi', desc: 'Full-featured system information script.', ex: 'inxi -Fxz' },
+      { cmd: 'neofetch', desc: 'Display system info alongside OS ASCII logo.', ex: 'neofetch' }
+    ]
+  },
+  {
     id: 'devtools',
-    name: 'Packages & DevOps',
+    name: 'Packages, Git & DevOps',
     color: 'var(--accent-git)',
     hex: '#e879f9',
     commands: [
       { cmd: 'apt', desc: 'Debian/Ubuntu package manager for installing and updating.', ex: 'sudo apt update && sudo apt install -y git' },
+      { cmd: 'dpkg', desc: 'Low-level Debian package manager (.deb files).', ex: 'sudo dpkg -i package.deb' },
       { cmd: 'dnf', desc: 'Fedora/RHEL package manager.', ex: 'sudo dnf install htop' },
       { cmd: 'pacman', desc: 'Arch Linux package manager.', ex: 'sudo pacman -Syu' },
+      { cmd: 'snap', desc: 'Manage Snap universal Linux packages.', ex: 'sudo snap list' },
+      { cmd: 'flatpak', desc: 'Manage sandboxed desktop applications on Linux.', ex: 'flatpak update' },
       { cmd: 'docker', desc: 'Build, ship, and run containers.', ex: 'docker ps -a' },
       { cmd: 'podman', desc: 'Daemonless container engine compatible with Docker CLI.', ex: 'podman run --rm -it alpine sh' },
+      { cmd: 'kubectl', desc: 'Command-line tool for controlling Kubernetes clusters.', ex: 'kubectl get pods -A' },
       { cmd: 'git', desc: 'Distributed version control system.', ex: 'git status -sb' },
       { cmd: 'tmux', desc: 'Terminal multiplexer for persistent split-pane sessions.', ex: 'tmux new -s work' },
+      { cmd: 'screen', desc: 'Full-screen window manager that multiplexes a physical terminal.', ex: 'screen -r session_name' },
       { cmd: 'crontab', desc: 'Maintain scheduled cron jobs for a user.', ex: 'crontab -e' },
-      { cmd: 'env', desc: 'Display or run a program in a modified environment.', ex: 'env | sort' },
-      { cmd: 'man', desc: 'Display the built-in reference manual for any command.', ex: 'man rsync' },
-      { cmd: 'apropos', desc: 'Search manual page names and descriptions by keyword.', ex: 'apropos firewall' }
+      { cmd: 'make', desc: 'GNU Make: automate building executables from Makefiles.', ex: 'make -j$(nproc)' }
     ]
   }
 ];
@@ -355,22 +469,22 @@ exportBtn.addEventListener('click', () => {
   }
 
   // Title
-  const padX = 120;
+  const padX = 100;
   ctx.fillStyle = '#eef2f6';
-  ctx.font = '700 64px "Space Grotesk", system-ui, sans-serif';
-  ctx.fillText('Linux Command Reference', padX, 130);
+  ctx.font = '700 60px "Space Grotesk", system-ui, sans-serif';
+  ctx.fillText('Linux Command Reference', padX, 115);
 
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '400 26px "JetBrains Mono", monospace';
-  ctx.fillText('4K Desktop Cheat Sheet · 3840×2160', padX, 178);
+  ctx.font = '400 24px "JetBrains Mono", monospace';
+  ctx.fillText('4K Desktop Cheat Sheet · 3840×2160 · 180+ Essential Commands', padX, 160);
 
-  // Draw 3x3 category cards
-  const cols = 3;
-  const gapX = 48;
-  const gapY = 42;
-  const startY = 230;
+  // Draw 4x3 category cards
+  const cols = 4;
+  const gapX = 36;
+  const gapY = 36;
+  const startY = 205;
   const cardW = (W - padX * 2 - gapX * (cols - 1)) / cols;
-  const cardH = 580;
+  const cardH = 590;
 
   CATEGORIES.forEach((cat, idx) => {
     const col = idx % cols;
@@ -383,45 +497,45 @@ exportBtn.addEventListener('click', () => {
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(x, y, cardW, cardH, 18);
+    ctx.roundRect(x, y, cardW, cardH, 16);
     ctx.fill();
     ctx.stroke();
 
     // Accent bar + Category Name
     ctx.fillStyle = cat.hex;
-    ctx.fillRect(x + 32, y + 36, 6, 30);
+    ctx.fillRect(x + 28, y + 32, 5, 26);
 
     ctx.fillStyle = '#eef2f6';
-    ctx.font = '600 30px "Space Grotesk", system-ui, sans-serif';
-    ctx.fillText(cat.name, x + 54, y + 61);
+    ctx.font = '600 26px "Space Grotesk", system-ui, sans-serif';
+    ctx.fillText(cat.name, x + 46, y + 54);
 
     // Commands
-    let cx = x + 32;
-    let cy = y + 120;
-    ctx.font = '500 24px "JetBrains Mono", monospace';
+    let cx = x + 28;
+    let cy = y + 106;
+    ctx.font = '500 20px "JetBrains Mono", monospace';
 
     cat.commands.forEach((item) => {
       const textW = ctx.measureText(item.cmd).width;
-      const chipW = textW + 32;
-      const chipH = 44;
+      const chipW = textW + 26;
+      const chipH = 38;
 
-      if (cx + chipW > x + cardW - 32) {
-        cx = x + 32;
-        cy += chipH + 14;
+      if (cx + chipW > x + cardW - 28) {
+        cx = x + 28;
+        cy += chipH + 12;
       }
 
       ctx.fillStyle = '#090b0e';
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.roundRect(cx, cy, chipW, chipH, 8);
+      ctx.roundRect(cx, cy, chipW, chipH, 7);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#eef2f6';
-      ctx.fillText(item.cmd, cx + 16, cy + 30);
+      ctx.fillText(item.cmd, cx + 13, cy + 25);
 
-      cx += chipW + 12;
+      cx += chipW + 10;
     });
   });
 
