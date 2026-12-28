@@ -440,7 +440,7 @@ const COLUMN_PAIRS = [
   [5, 11]
 ];
 
-const gridEl = document.getElementById('tmuxGrid');
+const starFieldEl = document.getElementById('starField');
 const searchInput = document.getElementById('searchInput');
 const themeBtn = document.getElementById('themeBtn');
 const zenBtn = document.getElementById('zenBtn');
@@ -551,69 +551,69 @@ function hideTooltip() {
   tooltipEl.setAttribute('aria-hidden', 'true');
 }
 
-function createPane(cat) {
-  const pane = document.createElement('section');
-  pane.className = 'pane';
-  pane.style.setProperty('--pane-accent', cat.color);
+const stars = [];
 
-  const head = document.createElement('div');
-  head.className = 'pane-head';
+function renderGalaxy() {
+  const rect = starFieldEl.getBoundingClientRect();
+  const W = rect.width || window.innerWidth;
+  const H = rect.height || window.innerHeight - 64;
+  const fragment = document.createDocumentFragment();
+  const allItems = [];
 
-  const title = document.createElement('span');
-  title.className = 'pane-title';
-  title.textContent = cat.name;
+  CATEGORIES.forEach((cat) => {
+    cat.commands.forEach((item) => {
+      allItems.push({ item, cat });
+    });
+  });
 
-  const meta = document.createElement('span');
-  meta.className = 'pane-meta';
-  meta.textContent = `[${cat.label}]`;
+  // Shuffle so there is no category bifurcation—commands float freely like stars
+  for (let i = allItems.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allItems[i], allItems[j]] = [allItems[j], allItems[i]];
+  }
 
-  head.appendChild(title);
-  head.appendChild(meta);
-
-  const lines = document.createElement('div');
-  lines.className = 'code-lines';
-
-  cat.commands.forEach((item, idx) => {
+  allItems.forEach(({ item, cat }) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'cmd-line';
+    btn.className = 'cmd-star';
+    btn.textContent = item.cmd;
     btn.dataset.cmd = item.cmd.toLowerCase();
     btn.dataset.desc = item.desc.toLowerCase();
 
-    const ln = document.createElement('span');
-    ln.className = 'ln';
-    ln.textContent = String(idx + 1).padStart(2, '0');
+    const size = 10.5 + Math.random() * 4.5;
+    const baseOpacity = 0.62 + Math.random() * 0.36;
+    btn.style.setProperty('--star-color', cat.color);
+    btn.style.setProperty('--star-size', `${size.toFixed(1)}px`);
+    btn.style.opacity = baseOpacity.toFixed(2);
 
-    const kw = document.createElement('span');
-    kw.className = 'kw';
-    kw.textContent = item.cmd;
+    const star = {
+      el: btn,
+      x: Math.random() * Math.max(200, W - 120),
+      y: Math.random() * Math.max(200, H - 40),
+      vx: (Math.random() - 0.5) * 0.38,
+      vy: (Math.random() - 0.5) * 0.28,
+      paused: false
+    };
 
-    const arg = document.createElement('span');
-    arg.className = 'arg';
-    const rawArg = item.ex.replace(item.cmd, '').trim() || `# ${item.desc.slice(0, 32)}`;
-    rawArg.split(/(\s+)/).forEach((part) => {
-      if (!part) return;
-      const span = document.createElement('span');
-      if (/^--?[A-Za-z0-9]/.test(part)) {
-        span.className = 'tok-flag';
-      } else if (/^["'].*["']$/.test(part)) {
-        span.className = 'tok-str';
-      } else if (part.includes('/') || part.startsWith('~') || part.startsWith('$')) {
-        span.className = 'tok-path';
-      }
-      span.textContent = part;
-      arg.appendChild(span);
+    btn.style.transform = `translate3d(${star.x.toFixed(1)}px, ${star.y.toFixed(1)}px, 0)`;
+
+    btn.addEventListener('mouseenter', (e) => {
+      star.paused = true;
+      showTooltip(item, cat, e);
     });
-
-    btn.appendChild(ln);
-    btn.appendChild(kw);
-    btn.appendChild(arg);
-
-    btn.addEventListener('mouseenter', (e) => showTooltip(item, cat, e));
     btn.addEventListener('mousemove', (e) => positionTooltip(e.clientX, e.clientY));
-    btn.addEventListener('mouseleave', hideTooltip);
-    btn.addEventListener('focus', (e) => showTooltip(item, cat, e));
-    btn.addEventListener('blur', hideTooltip);
+    btn.addEventListener('mouseleave', () => {
+      star.paused = false;
+      hideTooltip();
+    });
+    btn.addEventListener('focus', (e) => {
+      star.paused = true;
+      showTooltip(item, cat, e);
+    });
+    btn.addEventListener('blur', () => {
+      star.paused = false;
+      hideTooltip();
+    });
 
     btn.addEventListener('click', async () => {
       try {
@@ -624,87 +624,51 @@ function createPane(cat) {
       }
     });
 
-    lines.appendChild(btn);
+    stars.push(star);
+    fragment.appendChild(btn);
   });
 
-  pane.appendChild(head);
-  pane.appendChild(lines);
-  return pane;
-}
+  starFieldEl.appendChild(fragment);
+  cmdTotalEl.textContent = `${stars.length} command stars drifting`;
 
-function createAsciiPane() {
-  const box = document.createElement('aside');
-  box.className = 'ascii-pane';
-  box.innerHTML = `<div class="ascii-art">       /\\
-      /  \\
-     / /\\ \\
-    / /  \\ \\
-   / /    \\ \\
-  /_/      \\_\\</div><div class="sys-kv">Clock:  <span id="liveClock">--:--:--</span>
-Res:    <span>3840x2160</span>
-Mode:   <span>interactive-hover</span></div><div class="spotlight"><span class="spotlight-label">SPOTLIGHT:</span> <span id="spotlightText">Loading...</span></div>`;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    function animateStars() {
+      const fw = starFieldEl.clientWidth || window.innerWidth;
+      const fh = starFieldEl.clientHeight || window.innerHeight - 64;
 
-  const clockEl = box.querySelector('#liveClock');
-  const spotlightEl = box.querySelector('#spotlightText');
-  const allCmds = CATEGORIES.flatMap((c) => c.commands);
+      for (let i = 0; i < stars.length; i += 1) {
+        const s = stars[i];
+        if (s.paused) continue;
 
-  function updateClock() {
-    if (clockEl) {
-      clockEl.textContent = new Date().toLocaleTimeString([], { hour12: false });
+        s.x += s.vx;
+        s.y += s.vy;
+
+        if (s.x < -80) s.x = fw + 10;
+        if (s.x > fw + 20) s.x = -70;
+        if (s.y < -25) s.y = fh + 5;
+        if (s.y > fh + 10) s.y = -20;
+
+        s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
+      }
+      requestAnimationFrame(animateStars);
     }
+    requestAnimationFrame(animateStars);
   }
-  function updateSpotlight() {
-    if (spotlightEl && allCmds.length) {
-      const pick = allCmds[Math.floor(Math.random() * allCmds.length)];
-      spotlightEl.textContent = `${pick.cmd} — ${pick.desc}`;
-    }
-  }
-  updateClock();
-  updateSpotlight();
-  setInterval(updateClock, 1000);
-  setInterval(updateSpotlight, 12000);
-
-  return box;
-}
-
-function renderGrid() {
-  const fragment = document.createDocumentFragment();
-  let total = 0;
-
-  COLUMN_PAIRS.forEach(([topIdx, botIdx], colIdx) => {
-    const col = document.createElement('div');
-    col.className = 'tmux-col';
-
-    const topCat = CATEGORIES[topIdx];
-    const botCat = CATEGORIES[botIdx];
-    total += topCat.commands.length + botCat.commands.length;
-
-    col.appendChild(createPane(topCat));
-    col.appendChild(createPane(botCat));
-
-    if (colIdx === COLUMN_PAIRS.length - 1) {
-      col.appendChild(createAsciiPane());
-    }
-
-    fragment.appendChild(col);
-  });
-
-  gridEl.appendChild(fragment);
-  cmdTotalEl.textContent = `${total} commands loaded`;
 }
 
 searchInput.addEventListener('input', () => {
   const q = searchInput.value.trim().toLowerCase();
-  const lines = gridEl.querySelectorAll('.cmd-line');
   let visible = 0;
 
-  lines.forEach((line) => {
-    const match = !q || line.dataset.cmd.includes(q) || line.dataset.desc.includes(q);
-    line.classList.toggle('is-hidden', !match);
+  stars.forEach((s) => {
+    const match = !q || s.el.dataset.cmd.includes(q) || s.el.dataset.desc.includes(q);
+    s.el.classList.toggle('is-dimmed', !match);
     if (match) visible += 1;
   });
 
-  cmdTotalEl.textContent = `${visible} commands shown`;
+  cmdTotalEl.textContent = q
+    ? `${visible} matching stars`
+    : `${stars.length} command stars drifting`;
 });
 
 document.addEventListener('keydown', (e) => {
@@ -1127,4 +1091,4 @@ exportBtn.addEventListener('click', () => {
   typeNext();
 })();
 
-renderGrid();
+renderGalaxy();
