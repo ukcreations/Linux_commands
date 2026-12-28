@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Command Reference — 4K Interactive Wallpaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wallpaper-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title">Linux Command Reference</h1>
+        <p class="brand-subtitle">Hover any command for details · Click to copy · 4K (3840×2160)</p>
+      </div>
+      <div class="controls">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Filter commands..."
+          aria-label="Filter Linux commands"
+          autocomplete="off"
+        />
+        <button id="exportBtn" class="btn" type="button">Export 4K PNG</button>
+      </div>
+    </header>
+
+    <section id="commandGrid" class="grid" aria-label="Linux command categories"></section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true">
+    <div class="tooltip-head">
+      <span id="tooltipCmd" class="tooltip-cmd"></span>
+      <span id="tooltipCat" class="tooltip-cat"></span>
+    </div>
+    <p id="tooltipDesc" class="tooltip-desc"></p>
+    <div id="tooltipExample" class="tooltip-example"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

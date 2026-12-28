@@ -1,0 +1,378 @@
+/* Hallmark · v2.0.0 | theme: obsidian-terminal (custom 4K wallpaper) | genre: technical
+ * Critique: 4K (3840x2160) interactive Linux command wallpaper with hover tooltips,
+ * click-to-copy, and 4K PNG export. Tokenized :root, transform/opacity motion only. */
+
+:root {
+  /* Surface & Ground */
+  --bg-canvas: #090b0e;
+  --bg-surface: #0f1318;
+  --bg-surface-hover: #161c24;
+  --bg-tooltip: #12171f;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(56, 189, 248, 0.45);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Text Hierarchy */
+  --text-primary: #eef2f6;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Category Accents (Semantic, Muted-Crisp) */
+  --accent-files: #38bdf8;      /* Sky */
+  --accent-text: #34d399;       /* Emerald */
+  --accent-process: #fbbf24;    /* Amber */
+  --accent-network: #a78bfa;    /* Violet */
+  --accent-perms: #fb7185;      /* Rose */
+  --accent-storage: #2dd4bf;    /* Teal */
+  --accent-pkg: #60a5fa;        /* Blue */
+  --accent-systemd: #f97316;    /* Orange */
+  --accent-git: #e879f9;        /* Fuchsia */
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration-med: 220ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow-x: clip;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle 4K Architectural Grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wallpaper-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 3600px;
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 56px) clamp(24px, 3.5vw, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2vw, 36px);
+  min-height: 100vh;
+}
+
+/* Header Bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-title {
+  font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 0.9vw, 1rem);
+  color: var(--text-secondary);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-input {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  width: clamp(200px, 18vw, 320px);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--accent-files);
+  outline-offset: 2px;
+  border-color: var(--accent-files);
+}
+
+.btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-accent);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-files);
+  outline-offset: 2px;
+}
+
+/* 4K Masonry / Multi-Column Command Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: clamp(16px, 1.5vw, 28px);
+  align-items: start;
+}
+
+@media (min-width: 2400px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.category-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 1.2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.category-name {
+  font-size: clamp(0.95rem, 1vw, 1.15rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-bar {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: var(--cat-color, var(--accent-files));
+}
+
+.category-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cmd-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cmd-chip {
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 0.85vw, 0.92rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.cmd-chip:hover,
+.cmd-chip:focus-visible {
+  background: var(--bg-surface-hover);
+  border-color: var(--cat-color, var(--accent-files));
+  color: var(--cat-color, var(--accent-files));
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.cmd-chip:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.cmd-chip.is-hidden {
+  display: none;
+}
+
+.category-panel.is-hidden {
+  display: none;
+}
+
+/* Floating Hover Tooltip */
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  width: min(380px, calc(100vw - 32px));
+  background: var(--bg-tooltip);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tooltip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.tooltip-cmd {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-files);
+}
+
+.tooltip-cat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.tooltip-desc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.tooltip-example {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  word-break: break-all;
+}
+
+/* Toast Notification for Copy / Export */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 60;
+  background: var(--bg-tooltip);
+  border: 1px solid var(--border-accent);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-med) var(--ease-out),
+    transform var(--duration-med) var(--ease-out);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .cmd-chip,
+  .tooltip,
+  .toast {
+    transition: none;
+  }
+}
