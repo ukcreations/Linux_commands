@@ -803,16 +803,18 @@ function createZipBlob(files) {
 
 livelyBtn.addEventListener('click', async () => {
   try {
-    const [htmlRes, cssRes, jsRes, livelyRes, propsRes] = await Promise.all([
+    const [htmlRes, cssRes, asciiRes, jsRes, livelyRes, propsRes] = await Promise.all([
       fetch('index.html'),
       fetch('styles.css'),
+      fetch('ascii-bg.js'),
       fetch('app.js'),
       fetch('LivelyInfo.json'),
       fetch('LivelyProperties.json')
     ]);
-    const [htmlText, cssText, jsText, livelyText, propsText] = await Promise.all([
+    const [htmlText, cssText, asciiText, jsText, livelyText, propsText] = await Promise.all([
       htmlRes.text(),
       cssRes.text(),
+      asciiRes.text(),
       jsRes.text(),
       livelyRes.text(),
       propsRes.text()
@@ -821,6 +823,7 @@ livelyBtn.addEventListener('click', async () => {
     const blob = createZipBlob([
       { name: 'index.html', content: htmlText },
       { name: 'styles.css', content: cssText },
+      { name: 'ascii-bg.js', content: asciiText },
       { name: 'app.js', content: jsText },
       { name: 'LivelyInfo.json', content: livelyText },
       { name: 'LivelyProperties.json', content: propsText }
@@ -1034,6 +1037,49 @@ exportBtn.addEventListener('click', () => {
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
+
+    // Wide-spread animated ASCII Tux & Windows art in background
+    const ascii = window.ASCII_BG;
+    if (ascii && ascii.cells) {
+      const cellW = (width * 0.92) / ascii.cols;
+      const cellH = (height * 0.88) / ascii.rows;
+      const offX = width * 0.04;
+      const offY = height * 0.07;
+      const fontSize = Math.max(10, Math.floor(Math.min(cellW * 1.35, cellH * 0.95)));
+      ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+
+      const STREAM_CH = ['~', ':', '*', '=', '.', 'o'];
+      for (let i = 0; i < ascii.cells.length; i += 1) {
+        const [cx, cy, ch, type] = ascii.cells[i];
+        const px = offX + cx * cellW;
+        let py = offY + cy * cellH;
+        let drawCh = ch;
+
+        if (type === 'y') {
+          // Animate the yellow stream arc (x between 42 and 90, y between 20 and 48)
+          const isStream = cx >= 42 && cx <= 90 && cy >= 20 && cy <= 48;
+          if (isStream) {
+            const wave = Math.sin(frame * 0.16 - cx * 0.35);
+            const alpha = 0.32 + 0.36 * (0.5 + 0.5 * wave);
+            ctx.fillStyle = `rgba(250, 204, 21, ${alpha.toFixed(2)})`;
+            if (wave > 0.55) {
+              drawCh = STREAM_CH[(cx + Math.floor(frame / 4)) % STREAM_CH.length];
+            }
+            py += Math.sin(frame * 0.12 + cx * 0.4) * 2.5;
+          } else {
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.38)';
+          }
+        } else if (type === 'b') {
+          const pulse = 0.30 + 0.14 * Math.sin(frame * 0.05 + cx * 0.15 + cy * 0.2);
+          ctx.fillStyle = `rgba(56, 189, 248, ${pulse.toFixed(2)})`;
+        } else {
+          const shimmer = 0.22 + 0.10 * Math.sin(frame * 0.04 + cy * 0.18);
+          ctx.fillStyle = `rgba(226, 232, 240, ${shimmer.toFixed(2)})`;
+        }
+
+        ctx.fillText(drawCh, px, py);
+      }
+    }
 
     // Falling phosphor matrix glyphs with trail
     ctx.font = '13px "JetBrains Mono", monospace';
