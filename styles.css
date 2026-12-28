@@ -3,7 +3,7 @@
 
 :root {
   --bg-void: #030504;
-  --bg-pane: rgba(6, 9, 7, 0.20);
+  --bg-pane: rgba(6, 9, 7, 0.34);
   --bg-bar: #0a0f0c;
   --bg-hover: rgba(20, 44, 28, 0.78);
   --bg-tooltip: #080d0a;
@@ -148,6 +148,36 @@ body::after {
   );
   pointer-events: none;
   z-index: 40;
+}
+
+.bg-image-layer {
+  position: fixed;
+  inset: 0;
+  background-image: url('bg-tux.png');
+  background-repeat: no-repeat;
+  background-position: center 55%;
+  background-size: min(88vw, 2400px) auto;
+  opacity: 0.52;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+  animation: bg-breathe 14s ease-in-out infinite alternate;
+}
+
+@keyframes bg-breathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.03) translate3d(0, -8px, 0);
+    opacity: 0.58;
+  }
+  100% {
+    transform: scale(1.015) translate3d(6px, 4px, 0);
+    opacity: 0.50;
+  }
 }
 
 .bg-canvas {
@@ -567,6 +597,10 @@ body.is-zen .wm-bar:focus-within .wm-right {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .bg-image-layer {
+    animation: none;
+  }
+
   .bg-canvas,
   .wm-cursor {
     display: none;

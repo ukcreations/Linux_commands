@@ -740,7 +740,7 @@ function createZipBlob(files) {
 
   files.forEach(({ name, content }) => {
     const nameBytes = encoder.encode(name);
-    const dataBytes = encoder.encode(content);
+    const dataBytes = content instanceof Uint8Array ? content : encoder.encode(content);
     const crc = crc32(dataBytes);
 
     const localHeader = new ArrayBuffer(30 + nameBytes.length);
@@ -803,18 +803,18 @@ function createZipBlob(files) {
 
 livelyBtn.addEventListener('click', async () => {
   try {
-    const [htmlRes, cssRes, asciiRes, jsRes, livelyRes, propsRes] = await Promise.all([
+    const [htmlRes, cssRes, imgRes, jsRes, livelyRes, propsRes] = await Promise.all([
       fetch('index.html'),
       fetch('styles.css'),
-      fetch('ascii-bg.js'),
+      fetch('bg-tux.png'),
       fetch('app.js'),
       fetch('LivelyInfo.json'),
       fetch('LivelyProperties.json')
     ]);
-    const [htmlText, cssText, asciiText, jsText, livelyText, propsText] = await Promise.all([
+    const [htmlText, cssText, imgBuf, jsText, livelyText, propsText] = await Promise.all([
       htmlRes.text(),
       cssRes.text(),
-      asciiRes.text(),
+      imgRes.arrayBuffer(),
       jsRes.text(),
       livelyRes.text(),
       propsRes.text()
@@ -823,7 +823,7 @@ livelyBtn.addEventListener('click', async () => {
     const blob = createZipBlob([
       { name: 'index.html', content: htmlText },
       { name: 'styles.css', content: cssText },
-      { name: 'ascii-bg.js', content: asciiText },
+      { name: 'bg-tux.png', content: new Uint8Array(imgBuf) },
       { name: 'app.js', content: jsText },
       { name: 'LivelyInfo.json', content: livelyText },
       { name: 'LivelyProperties.json', content: propsText }
@@ -1038,48 +1038,15 @@ exportBtn.addEventListener('click', () => {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    // Wide-spread animated ASCII Tux & Windows art in background
-    const ascii = window.ASCII_BG;
-    if (ascii && ascii.cells) {
-      const cellW = (width * 0.92) / ascii.cols;
-      const cellH = (height * 0.88) / ascii.rows;
-      const offX = width * 0.04;
-      const offY = height * 0.07;
-      const fontSize = Math.max(10, Math.floor(Math.min(cellW * 1.35, cellH * 0.95)));
-      ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
-
-      const STREAM_CH = ['~', ':', '*', '=', '.', 'o'];
-      ctx.save();
-      for (let i = 0; i < ascii.cells.length; i += 1) {
-        const [cx, cy, ch, type] = ascii.cells[i];
-        const px = offX + cx * cellW;
-        let py = offY + cy * cellH;
-        let drawCh = ch;
-
-        if (type === 'y') {
-          const isStream = cx >= 42 && cx <= 90 && cy >= 20 && cy <= 48;
-          if (isStream) {
-            const wave = Math.sin(frame * 0.16 - cx * 0.35);
-            const alpha = 0.70 + 0.28 * (0.5 + 0.5 * wave);
-            ctx.fillStyle = `rgba(250, 204, 21, ${alpha.toFixed(2)})`;
-            if (wave > 0.55) {
-              drawCh = STREAM_CH[(cx + Math.floor(frame / 4)) % STREAM_CH.length];
-            }
-            py += Math.sin(frame * 0.12 + cx * 0.4) * 3;
-          } else {
-            ctx.fillStyle = 'rgba(250, 204, 21, 0.82)';
-          }
-        } else if (type === 'b') {
-          const pulse = 0.65 + 0.22 * Math.sin(frame * 0.05 + cx * 0.15 + cy * 0.2);
-          ctx.fillStyle = `rgba(56, 189, 248, ${pulse.toFixed(2)})`;
-        } else {
-          const shimmer = 0.48 + 0.16 * Math.sin(frame * 0.04 + cy * 0.18);
-          ctx.fillStyle = `rgba(241, 245, 249, ${shimmer.toFixed(2)})`;
-        }
-
-        ctx.fillText(drawCh, px, py);
-      }
-      ctx.restore();
+    // Animated golden stream droplets & splash particles over the image arc
+    for (let d = 0; d < 18; d += 1) {
+      const t = ((frame * 0.015 + d / 18) % 1);
+      const sx = width * (0.42 + t * 0.23);
+      const sy = height * (0.56 - Math.sin(t * Math.PI) * 0.07 + t * 0.12);
+      ctx.beginPath();
+      ctx.arc(sx, sy, 2.2 + Math.sin(t * Math.PI) * 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(250, 204, 21, ${(0.85 * Math.sin(t * Math.PI)).toFixed(2)})`;
+      ctx.fill();
     }
 
     // Falling phosphor matrix glyphs with trail
