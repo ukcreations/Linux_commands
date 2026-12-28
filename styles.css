@@ -80,7 +80,7 @@ body::after {
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
-  background: rgba(6, 9, 7, 0.72);
+  background: transparent;
 }
 
 /* Top Slim WM / Polybar Status Bar */
@@ -196,6 +196,7 @@ body::after {
   border-bottom: 1px solid var(--border-pane);
   padding: 6px 8px 8px;
   flex: 1;
+  background: rgba(6, 9, 7, 0.42);
 }
 
 .pane:last-child {

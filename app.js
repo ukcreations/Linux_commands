@@ -786,38 +786,40 @@ exportBtn.addEventListener('click', () => {
     frame += 1;
     ctx.clearRect(0, 0, width, height);
 
-    // Subtle cursor ambient glow
-    if (mouse.x > 0 && mouse.y > 0) {
-      const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 320);
-      grad.addColorStop(0, 'rgba(63, 185, 80, 0.11)');
-      grad.addColorStop(0.5, 'rgba(88, 166, 255, 0.04)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-    }
+    // Subtle cursor / idle ambient glow
+    const glowX = mouse.x > 0 ? mouse.x : width * (0.5 + 0.25 * Math.sin(frame * 0.008));
+    const glowY = mouse.y > 0 ? mouse.y : height * (0.5 + 0.2 * Math.cos(frame * 0.006));
+    const grad = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, 420);
+    grad.addColorStop(0, 'rgba(63, 185, 80, 0.22)');
+    grad.addColorStop(0.5, 'rgba(88, 166, 255, 0.09)');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
 
-    // Soft falling phosphor glyphs
-    ctx.font = '12px "JetBrains Mono", monospace';
+    // Falling phosphor matrix glyphs with trail
+    ctx.font = '13px "JetBrains Mono", monospace';
     streams.forEach((s) => {
-      s.y += s.speed;
-      if (s.y > height + 160) {
+      s.y += s.speed * 1.4;
+      if (s.y > height + 180) {
         s.y = -40;
         s.char = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
       }
-      if (frame % 18 === 0 && Math.random() > 0.65) {
+      if (frame % 14 === 0 && Math.random() > 0.6) {
         s.char = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
       }
-      ctx.fillStyle = 'rgba(86, 211, 100, 0.14)';
+      ctx.fillStyle = 'rgba(86, 211, 100, 0.48)';
       ctx.fillText(s.char, s.x, s.y);
-      ctx.fillStyle = 'rgba(63, 185, 80, 0.05)';
-      ctx.fillText(s.char, s.x, s.y - 16);
+      ctx.fillStyle = 'rgba(63, 185, 80, 0.24)';
+      ctx.fillText(s.char, s.x, s.y - 18);
+      ctx.fillStyle = 'rgba(63, 185, 80, 0.1)';
+      ctx.fillText(s.char, s.x, s.y - 36);
     });
 
-    // Drifting constellation nodes & subtle links
+    // Drifting constellation nodes & links
     for (let i = 0; i < particles.length; i += 1) {
       const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
+      p.x += p.vx * 1.4;
+      p.y += p.vy * 1.4;
 
       if (p.x < 0) p.x = width;
       if (p.x > width) p.x = 0;
@@ -825,8 +827,8 @@ exportBtn.addEventListener('click', () => {
       if (p.y > height) p.y = 0;
 
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.hue}, 0.28)`;
+      ctx.arc(p.x, p.y, p.r * 1.3, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.hue}, 0.55)`;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j += 1) {
@@ -834,11 +836,11 @@ exportBtn.addEventListener('click', () => {
         const dx = p.x - q.x;
         const dy = p.y - q.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 140) {
+        if (dist < 160) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(86, 211, 100, ${(1 - dist / 140) * 0.12})`;
+          ctx.strokeStyle = `rgba(86, 211, 100, ${(1 - dist / 160) * 0.28})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
