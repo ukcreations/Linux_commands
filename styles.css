@@ -14,6 +14,7 @@
   --border-tooltip: #2b4534;
 
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-typewriter: 'Courier Prime', 'Courier New', monospace;
 
   --text-main: #c9d1d9;
   --text-dim: #4d6456;
@@ -107,6 +108,26 @@ body::after {
 .wm-tag {
   color: var(--text-bright-green);
   font-weight: 700;
+}
+
+.wm-typewriter {
+  font-family: var(--font-typewriter);
+  font-size: 12.5px;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+}
+
+.wm-cursor {
+  font-family: var(--font-typewriter);
+  color: var(--text-bright-green);
+  font-weight: 700;
+  animation: blink-cursor 1s steps(2, start) infinite;
+}
+
+@keyframes blink-cursor {
+  to {
+    opacity: 0;
+  }
 }
 
 .wm-muted {

@@ -36,7 +36,9 @@ const CATEGORIES = [
       { cmd: 'install', desc: 'Copy files and set attributes/permissions in one step.', ex: 'install -m 755 script.sh /usr/local/bin/' },
       { cmd: 'mktemp', desc: 'Create a temporary file or directory safely.', ex: 'mktemp -d' },
       { cmd: 'pushd', desc: 'Save current directory onto stack and change to new directory.', ex: 'pushd /etc/nginx' },
-      { cmd: 'popd', desc: 'Remove top directory from stack and cd back to it.', ex: 'popd' }
+      { cmd: 'popd', desc: 'Remove top directory from stack and cd back to it.', ex: 'popd' },
+      { cmd: 'dirs', desc: 'Display the list of currently remembered directories.', ex: 'dirs -v' },
+      { cmd: 'pathchk', desc: 'Check whether file names are valid or portable.', ex: 'pathchk -p my_file.txt' }
     ]
   },
   {
@@ -81,7 +83,11 @@ const CATEGORIES = [
       { cmd: 'column', desc: 'Format input into neat aligned columns.', ex: 'cat data.csv | column -t -s,' },
       { cmd: 'strings', desc: 'Print the sequences of printable characters in binary files.', ex: 'strings /usr/bin/ls | head' },
       { cmd: 'hexdump', desc: 'Display file contents in hexadecimal, decimal, octal, or ASCII.', ex: 'hexdump -C binary.dat | head' },
-      { cmd: 'xxd', desc: 'Make a hexdump or convert hex back to binary.', ex: 'xxd -l 64 firmware.bin' }
+      { cmd: 'xxd', desc: 'Make a hexdump or convert hex back to binary.', ex: 'xxd -l 64 firmware.bin' },
+      { cmd: 'iconv', desc: 'Convert text from one character encoding to another.', ex: 'iconv -f ISO-8859-1 -t UTF-8 in.txt' },
+      { cmd: 'dos2unix', desc: 'Convert DOS/Windows CRLF line endings to Unix LF.', ex: 'dos2unix script.sh' },
+      { cmd: 'expand', desc: 'Convert tabs to spaces in text files.', ex: 'expand -t 4 code.py' },
+      { cmd: 'shuf', desc: 'Generate random permutations of lines.', ex: 'shuf -n 5 names.txt' }
     ]
   },
   {
@@ -119,7 +125,12 @@ const CATEGORIES = [
       { cmd: 'pstree', desc: 'Display running processes as a tree.', ex: 'pstree -p' },
       { cmd: 'ulimit', desc: 'Get and set user limits (open files, stack size, processes).', ex: 'ulimit -a' },
       { cmd: 'mpstat', desc: 'Report processors related statistics.', ex: 'mpstat -P ALL 1' },
-      { cmd: 'sar', desc: 'Collect, report, or save system activity information.', ex: 'sar -u 1 5' }
+      { cmd: 'sar', desc: 'Collect, report, or save system activity information.', ex: 'sar -u 1 5' },
+      { cmd: 'iotop', desc: 'Simple top-like I/O monitor per process.', ex: 'sudo iotop -o' },
+      { cmd: 'glances', desc: 'Cross-platform curses-based system monitoring tool.', ex: 'glances' },
+      { cmd: 'perf', desc: 'Linux profiling with performance counters.', ex: 'sudo perf top' },
+      { cmd: 'valgrind', desc: 'Memory debugging, leak detection, and profiling suite.', ex: 'valgrind --leak-check=full ./app' },
+      { cmd: 'gdb', desc: 'The GNU Project Debugger for C/C++/Rust binaries.', ex: 'gdb ./a.out' }
     ]
   },
   {
@@ -157,7 +168,13 @@ const CATEGORIES = [
       { cmd: 'iw', desc: 'Show/manipulate wireless devices and their configuration.', ex: 'iw dev wlan0 link' },
       { cmd: 'arp', desc: 'Manipulate or display the system ARP cache.', ex: 'arp -a' },
       { cmd: 'route', desc: 'Show or manipulate the IP routing table (legacy).', ex: 'route -n' },
-      { cmd: 'wg', desc: 'Configure and inspect WireGuard VPN interfaces.', ex: 'sudo wg show' }
+      { cmd: 'wg', desc: 'Configure and inspect WireGuard VPN interfaces.', ex: 'sudo wg show' },
+      { cmd: 'iftop', desc: 'Display bandwidth usage on an interface by host.', ex: 'sudo iftop -i eth0' },
+      { cmd: 'nethogs', desc: 'Net top tool grouping bandwidth by process.', ex: 'sudo nethogs' },
+      { cmd: 'iperf3', desc: 'Perform network throughput and bandwidth tests.', ex: 'iperf3 -c server.local' },
+      { cmd: 'resolvectl', desc: 'Resolve domain names, IPv4/IPv6 addresses via systemd-resolved.', ex: 'resolvectl status' },
+      { cmd: 'sshfs', desc: 'Mount a remote directory over SSH as a local filesystem.', ex: 'sshfs user@host:/srv ~/remote' },
+      { cmd: 'rclone', desc: 'Sync files and directories to/from cloud storage providers.', ex: 'rclone sync ./docs remote:backup' }
     ]
   },
   {
@@ -226,7 +243,12 @@ const CATEGORIES = [
       { cmd: 'iostat', desc: 'Report CPU and input/output statistics for devices.', ex: 'iostat -xz 1' },
       { cmd: 'swapon', desc: 'Enable devices and files for paging and swapping.', ex: 'swapon --show' },
       { cmd: 'swapoff', desc: 'Disable devices and files for paging and swapping.', ex: 'sudo swapoff -a' },
-      { cmd: 'sync', desc: 'Flush filesystem buffers to disk.', ex: 'sync' }
+      { cmd: 'sync', desc: 'Flush filesystem buffers to disk.', ex: 'sync' },
+      { cmd: 'wipefs', desc: 'Wipe filesystem, raid, or partition-table signatures.', ex: 'sudo wipefs -a /dev/sdb' },
+      { cmd: 'losetup', desc: 'Set up and control loop devices (mount .iso/.img files).', ex: 'sudo losetup -fP disk.img' },
+      { cmd: 'cryptsetup', desc: 'Manage plain dm-crypt and LUKS encrypted volumes.', ex: 'sudo cryptsetup luksOpen /dev/sdb1 vault' },
+      { cmd: 'zpool', desc: 'Configure ZFS storage pools.', ex: 'sudo zpool status' },
+      { cmd: 'zfs', desc: 'Configure ZFS file systems and snapshots.', ex: 'sudo zfs list' }
     ]
   },
   {
@@ -274,6 +296,10 @@ const CATEGORIES = [
       { cmd: 'modinfo', desc: 'Show information about a Linux Kernel module.', ex: 'modinfo ext4' },
       { cmd: 'rmmod', desc: 'Simple program to remove a module from the Linux Kernel.', ex: 'sudo rmmod pcspkr' },
       { cmd: 'grub-mkconfig', desc: 'Generate a GRUB bootloader configuration file.', ex: 'sudo grub-mkconfig -o /boot/grub/grub.cfg' },
+      { cmd: 'udevadm', desc: 'udev management tool for device events and rules.', ex: 'udevadm info -q all -n /dev/sda' },
+      { cmd: 'chroot', desc: 'Run command or interactive shell with special root directory.', ex: 'sudo chroot /mnt /bin/bash' },
+      { cmd: 'nsenter', desc: 'Run program with namespaces of other processes.', ex: 'sudo nsenter -t 1234 -a bash' },
+      { cmd: 'unshare', desc: 'Run program in new Linux namespaces.', ex: 'unshare --mount --pid --fork bash' },
       { cmd: 'reboot', desc: 'Reboot the machine cleanly.', ex: 'sudo reboot' },
       { cmd: 'shutdown', desc: 'Halt, power-off, or reboot the machine.', ex: 'sudo shutdown -h now' }
     ]
@@ -395,7 +421,11 @@ const CATEGORIES = [
       { cmd: 'crontab', desc: 'Maintain scheduled cron jobs for a user.', ex: 'crontab -e' },
       { cmd: 'at', desc: 'Queue, examine, or delete jobs for later one-time execution.', ex: 'echo "./backup.sh" | at 02:00' },
       { cmd: 'make', desc: 'GNU Make: automate building executables from Makefiles.', ex: 'make -j$(nproc)' },
-      { cmd: 'gcc', desc: 'GNU Compiler Collection for C/C++.', ex: 'gcc -O2 -Wall main.c -o app' }
+      { cmd: 'gcc', desc: 'GNU Compiler Collection for C/C++.', ex: 'gcc -O2 -Wall main.c -o app' },
+      { cmd: 'ldd', desc: 'Print shared object dependencies of an executable.', ex: 'ldd /usr/bin/git' },
+      { cmd: 'objdump', desc: 'Display information from object files and disassembly.', ex: 'objdump -d ./a.out | head' },
+      { cmd: 'zellij', desc: 'Modern terminal workspace and multiplexer.', ex: 'zellij' },
+      { cmd: 'journalctl', desc: 'Inspect systemd unit logs with filtering.', ex: 'journalctl -xe' }
     ]
   }
 ];
@@ -851,6 +881,26 @@ exportBtn.addEventListener('click', () => {
   }
 
   requestAnimationFrame(tick);
+})();
+
+/* Typewriter Intro in Top Bar */
+(function initTypewriter() {
+  const el = document.getElementById('typewriterText');
+  if (!el) return;
+  const text = 'Linux Command Matrix · 310+ Commands · Hover to Inspect · Click to Copy';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = text;
+    return;
+  }
+  let idx = 0;
+  function typeNext() {
+    if (idx <= text.length) {
+      el.textContent = text.slice(0, idx);
+      idx += 1;
+      setTimeout(typeNext, 28);
+    }
+  }
+  typeNext();
 })();
 
 renderGrid();
