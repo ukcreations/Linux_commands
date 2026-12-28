@@ -3,7 +3,7 @@
 
 :root {
   --bg-void: #030504;
-  --bg-pane: rgba(6, 9, 7, 0.42);
+  --bg-pane: rgba(6, 9, 7, 0.20);
   --bg-bar: #0a0f0c;
   --bg-hover: rgba(20, 44, 28, 0.78);
   --bg-tooltip: #080d0a;
@@ -318,7 +318,6 @@ body.is-zen .wm-bar:focus-within .wm-right {
   padding: 6px 8px 8px;
   flex: 1;
   background: var(--bg-pane);
-  backdrop-filter: blur(4px);
   transition:
     border-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
@@ -426,7 +425,6 @@ body.is-zen .wm-bar:focus-within .wm-right {
 .ascii-pane {
   padding: 10px 12px;
   background: var(--bg-pane);
-  backdrop-filter: blur(4px);
   color: var(--text-green);
   font-size: 10.5px;
   line-height: 1.3;
