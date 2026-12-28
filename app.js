@@ -1,9 +1,10 @@
 const CATEGORIES = [
   {
     id: 'files',
-    name: 'Files & Navigation',
-    color: 'var(--accent-files)',
-    hex: '#38bdf8',
+    name: '~/bin/files.sh',
+    label: 'Files & Navigation',
+    color: 'var(--text-bright-green)',
+    hex: '#56d364',
     commands: [
       { cmd: 'ls', desc: 'List directory contents with permissions, sizes, and timestamps.', ex: 'ls -lah' },
       { cmd: 'cd', desc: 'Change the current working directory.', ex: 'cd /var/log' },
@@ -33,9 +34,10 @@ const CATEGORIES = [
   },
   {
     id: 'text',
-    name: 'Text & Streams',
-    color: 'var(--accent-text)',
-    hex: '#34d399',
+    name: '~/bin/streams.awk',
+    label: 'Text & Streams',
+    color: 'var(--text-cyan)',
+    hex: '#58a6ff',
     commands: [
       { cmd: 'cat', desc: 'Concatenate and print file contents to standard output.', ex: 'cat /etc/hosts' },
       { cmd: 'tac', desc: 'Concatenate and print files in reverse (last line first).', ex: 'tac app.log' },
@@ -66,9 +68,10 @@ const CATEGORIES = [
   },
   {
     id: 'process',
-    name: 'Processes & Performance',
-    color: 'var(--accent-process)',
-    hex: '#fbbf24',
+    name: '/proc/monitor',
+    label: 'Processes & Jobs',
+    color: 'var(--text-amber)',
+    hex: '#d29922',
     commands: [
       { cmd: 'ps', desc: 'Report a snapshot of current running processes.', ex: 'ps aux | grep node' },
       { cmd: 'top', desc: 'Display real-time system summary and running processes.', ex: 'top -o %MEM' },
@@ -94,9 +97,10 @@ const CATEGORIES = [
   },
   {
     id: 'network',
-    name: 'Networking & Remote',
-    color: 'var(--accent-network)',
-    hex: '#a78bfa',
+    name: '/etc/net/sockets',
+    label: 'Networking & Remote',
+    color: 'var(--text-violet)',
+    hex: '#bc8cff',
     commands: [
       { cmd: 'ip', desc: 'Show or manipulate routing, network devices, and addresses.', ex: 'ip addr show' },
       { cmd: 'ss', desc: 'Inspect active sockets, listening ports, and TCP states.', ex: 'ss -tulnp' },
@@ -122,9 +126,10 @@ const CATEGORIES = [
   },
   {
     id: 'perms',
-    name: 'Users & Permissions',
-    color: 'var(--accent-perms)',
-    hex: '#fb7185',
+    name: '/etc/shadow.acl',
+    label: 'Users & Permissions',
+    color: 'var(--text-rose)',
+    hex: '#f85149',
     commands: [
       { cmd: 'chmod', desc: 'Change file mode bits (read, write, execute permissions).', ex: 'chmod +x deploy.sh' },
       { cmd: 'chown', desc: 'Change file owner and group.', ex: 'sudo chown -R www-data:www-data /var/www' },
@@ -148,9 +153,10 @@ const CATEGORIES = [
   },
   {
     id: 'storage',
-    name: 'Storage & Memory',
-    color: 'var(--accent-storage)',
-    hex: '#2dd4bf',
+    name: '/dev/nvme0n1',
+    label: 'Storage & Memory',
+    color: 'var(--text-green)',
+    hex: '#3fb950',
     commands: [
       { cmd: 'df', desc: 'Report filesystem disk space usage.', ex: 'df -hT' },
       { cmd: 'du', desc: 'Estimate file and directory space usage.', ex: 'du -sh * | sort -h' },
@@ -173,9 +179,10 @@ const CATEGORIES = [
   },
   {
     id: 'archives',
-    name: 'Archives & Compression',
-    color: 'var(--accent-pkg)',
-    hex: '#60a5fa',
+    name: '~/tmp/archive.tar',
+    label: 'Archives & Compression',
+    color: 'var(--text-cyan)',
+    hex: '#58a6ff',
     commands: [
       { cmd: 'tar', desc: 'Create, inspect, or extract tape archives (.tar, .tar.gz).', ex: 'tar -czvf backup.tar.gz ./data' },
       { cmd: 'gzip', desc: 'Compress or expand files using Lempel-Ziv coding.', ex: 'gzip -k app.log' },
@@ -191,9 +198,10 @@ const CATEGORIES = [
   },
   {
     id: 'systemd',
-    name: 'Systemd & Kernel',
-    color: 'var(--accent-systemd)',
-    hex: '#f97316',
+    name: '/sbin/systemd',
+    label: 'Systemd & Kernel',
+    color: 'var(--text-amber)',
+    hex: '#d29922',
     commands: [
       { cmd: 'systemctl', desc: 'Control the systemd system and service manager.', ex: 'sudo systemctl restart nginx' },
       { cmd: 'journalctl', desc: 'Query and display logs from the systemd journal.', ex: 'journalctl -u docker -f' },
@@ -213,9 +221,10 @@ const CATEGORIES = [
   },
   {
     id: 'security',
-    name: 'Security & Crypto',
-    color: 'var(--accent-perms)',
-    hex: '#fb7185',
+    name: '/etc/ssl/sec.conf',
+    label: 'Security & Crypto',
+    color: 'var(--text-rose)',
+    hex: '#f85149',
     commands: [
       { cmd: 'ufw', desc: 'Uncomplicated Firewall: manage netfilter rules easily.', ex: 'sudo ufw allow 443/tcp' },
       { cmd: 'iptables', desc: 'Administration tool for IPv4 packet filtering and NAT.', ex: 'sudo iptables -L -n -v' },
@@ -232,9 +241,10 @@ const CATEGORIES = [
   },
   {
     id: 'shell',
-    name: 'Shell & Scripting',
-    color: 'var(--accent-files)',
-    hex: '#38bdf8',
+    name: '~/.bashrc',
+    label: 'Shell & Scripting',
+    color: 'var(--text-bright-green)',
+    hex: '#56d364',
     commands: [
       { cmd: 'echo', desc: 'Display a line of text or variable value.', ex: 'echo $PATH' },
       { cmd: 'printf', desc: 'Format and print data (more portable than echo).', ex: 'printf "%s\\n" "$USER"' },
@@ -255,9 +265,10 @@ const CATEGORIES = [
   },
   {
     id: 'hardware',
-    name: 'Hardware & Diagnostics',
-    color: 'var(--accent-storage)',
-    hex: '#2dd4bf',
+    name: '/sys/devices',
+    label: 'Hardware & Diagnostics',
+    color: 'var(--text-cyan)',
+    hex: '#58a6ff',
     commands: [
       { cmd: 'lscpu', desc: 'Display information about the CPU architecture.', ex: 'lscpu' },
       { cmd: 'lshw', desc: 'List detailed hardware configuration of the machine.', ex: 'sudo lshw -short' },
@@ -271,9 +282,10 @@ const CATEGORIES = [
   },
   {
     id: 'devtools',
-    name: 'Packages, Git & DevOps',
-    color: 'var(--accent-git)',
-    hex: '#e879f9',
+    name: '~/dev/ops.sh',
+    label: 'Packages, Git & DevOps',
+    color: 'var(--text-violet)',
+    hex: '#bc8cff',
     commands: [
       { cmd: 'apt', desc: 'Debian/Ubuntu package manager for installing and updating.', ex: 'sudo apt update && sudo apt install -y git' },
       { cmd: 'dpkg', desc: 'Low-level Debian package manager (.deb files).', ex: 'sudo dpkg -i package.deb' },
@@ -293,9 +305,20 @@ const CATEGORIES = [
   }
 ];
 
-const gridEl = document.getElementById('commandGrid');
+// Pair 12 categories into 6 vertical tmux columns (2 panes per column, last pane includes ASCII art)
+const COLUMN_PAIRS = [
+  [0, 6],
+  [1, 7],
+  [2, 8],
+  [3, 9],
+  [4, 10],
+  [5, 11]
+];
+
+const gridEl = document.getElementById('tmuxGrid');
 const searchInput = document.getElementById('searchInput');
 const exportBtn = document.getElementById('exportBtn');
+const cmdTotalEl = document.getElementById('cmdTotal');
 const tooltipEl = document.getElementById('tooltip');
 const tooltipCmd = document.getElementById('tooltipCmd');
 const tooltipCat = document.getElementById('tooltipCat');
@@ -311,14 +334,14 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toastEl.classList.remove('is-visible');
-  }, 1800);
+  }, 1600);
 }
 
 function positionTooltip(x, y) {
-  const pad = 16;
+  const pad = 12;
   const rect = tooltipEl.getBoundingClientRect();
   let left = x + 14;
-  let top = y + 18;
+  let top = y + 16;
 
   if (left + rect.width > window.innerWidth - pad) {
     left = Math.max(pad, x - rect.width - 14);
@@ -327,15 +350,15 @@ function positionTooltip(x, y) {
     top = Math.max(pad, y - rect.height - 14);
   }
 
-  tooltipEl.style.transform = `translate3d(${left}px, ${top}px, 0)`;
   tooltipEl.style.left = '0px';
   tooltipEl.style.top = '0px';
+  tooltipEl.style.transform = `translate3d(${left}px, ${top}px, 0)`;
 }
 
 function showTooltip(item, cat, e) {
   tooltipCmd.textContent = item.cmd;
   tooltipCmd.style.color = cat.color;
-  tooltipCat.textContent = cat.name;
+  tooltipCat.textContent = cat.label;
   tooltipDesc.textContent = item.desc;
   tooltipExample.textContent = `$ ${item.ex}`;
   tooltipEl.setAttribute('aria-hidden', 'false');
@@ -354,92 +377,138 @@ function hideTooltip() {
   tooltipEl.setAttribute('aria-hidden', 'true');
 }
 
-function renderGrid() {
-  const fragment = document.createDocumentFragment();
+function createPane(cat) {
+  const pane = document.createElement('section');
+  pane.className = 'pane';
+  pane.style.setProperty('--pane-accent', cat.color);
 
-  CATEGORIES.forEach((cat) => {
-    const panel = document.createElement('article');
-    panel.className = 'category-panel';
-    panel.style.setProperty('--cat-color', cat.color);
-    panel.dataset.catId = cat.id;
+  const head = document.createElement('div');
+  head.className = 'pane-head';
 
-    const header = document.createElement('div');
-    header.className = 'category-header';
+  const title = document.createElement('span');
+  title.className = 'pane-title';
+  title.textContent = cat.name;
 
-    const title = document.createElement('h2');
-    title.className = 'category-name';
-    const bar = document.createElement('span');
-    bar.className = 'category-bar';
-    title.appendChild(bar);
-    title.appendChild(document.createTextNode(cat.name));
+  const meta = document.createElement('span');
+  meta.className = 'pane-meta';
+  meta.textContent = `[${cat.label}]`;
 
-    const count = document.createElement('span');
-    count.className = 'category-count';
-    count.textContent = `${cat.commands.length}`;
+  head.appendChild(title);
+  head.appendChild(meta);
 
-    header.appendChild(title);
-    header.appendChild(count);
+  const lines = document.createElement('div');
+  lines.className = 'code-lines';
 
-    const list = document.createElement('div');
-    list.className = 'cmd-list';
+  cat.commands.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cmd-line';
+    btn.dataset.cmd = item.cmd.toLowerCase();
+    btn.dataset.desc = item.desc.toLowerCase();
 
-    cat.commands.forEach((item) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cmd-chip';
-      btn.textContent = item.cmd;
-      btn.dataset.cmd = item.cmd.toLowerCase();
-      btn.dataset.desc = item.desc.toLowerCase();
+    const ln = document.createElement('span');
+    ln.className = 'ln';
+    ln.textContent = String(idx + 1).padStart(2, '0');
 
-      btn.addEventListener('mouseenter', (e) => showTooltip(item, cat, e));
-      btn.addEventListener('mousemove', (e) => positionTooltip(e.clientX, e.clientY));
-      btn.addEventListener('mouseleave', hideTooltip);
-      btn.addEventListener('focus', (e) => showTooltip(item, cat, e));
-      btn.addEventListener('blur', hideTooltip);
+    const kw = document.createElement('span');
+    kw.className = 'kw';
+    kw.textContent = item.cmd;
 
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(item.ex);
-          showToast(`Copied: ${item.ex}`);
-        } catch {
-          showToast(`Command: ${item.ex}`);
-        }
-      });
+    const arg = document.createElement('span');
+    arg.className = 'arg';
+    arg.textContent = item.ex.replace(item.cmd, '').trim() || `# ${item.desc.slice(0, 32)}`;
 
-      list.appendChild(btn);
+    btn.appendChild(ln);
+    btn.appendChild(kw);
+    btn.appendChild(arg);
+
+    btn.addEventListener('mouseenter', (e) => showTooltip(item, cat, e));
+    btn.addEventListener('mousemove', (e) => positionTooltip(e.clientX, e.clientY));
+    btn.addEventListener('mouseleave', hideTooltip);
+    btn.addEventListener('focus', (e) => showTooltip(item, cat, e));
+    btn.addEventListener('blur', hideTooltip);
+
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(item.ex);
+        showToast(`Copied: ${item.ex}`);
+      } catch {
+        showToast(`$ ${item.ex}`);
+      }
     });
 
-    panel.appendChild(header);
-    panel.appendChild(list);
-    fragment.appendChild(panel);
+    lines.appendChild(btn);
+  });
+
+  pane.appendChild(head);
+  pane.appendChild(lines);
+  return pane;
+}
+
+function createAsciiPane() {
+  const box = document.createElement('aside');
+  box.className = 'ascii-pane';
+  box.innerHTML = `<div class="ascii-art">       /\\
+      /  \\
+     / /\\ \\
+    / /  \\ \\
+   / /    \\ \\
+  /_/      \\_\\</div><div class="sys-kv">OS:     <span>Linux 4K Reference</span>
+Shell:  <span>bash / zsh</span>
+WM:     <span>tmux-matrix</span>
+Res:    <span>3840x2160</span>
+Mode:   <span>interactive-hover</span></div>`;
+  return box;
+}
+
+function renderGrid() {
+  const fragment = document.createDocumentFragment();
+  let total = 0;
+
+  COLUMN_PAIRS.forEach(([topIdx, botIdx], colIdx) => {
+    const col = document.createElement('div');
+    col.className = 'tmux-col';
+
+    const topCat = CATEGORIES[topIdx];
+    const botCat = CATEGORIES[botIdx];
+    total += topCat.commands.length + botCat.commands.length;
+
+    col.appendChild(createPane(topCat));
+    col.appendChild(createPane(botCat));
+
+    if (colIdx === COLUMN_PAIRS.length - 1) {
+      col.appendChild(createAsciiPane());
+    }
+
+    fragment.appendChild(col);
   });
 
   gridEl.appendChild(fragment);
+  cmdTotalEl.textContent = `${total} commands loaded`;
 }
 
 searchInput.addEventListener('input', () => {
   const q = searchInput.value.trim().toLowerCase();
-  const panels = gridEl.querySelectorAll('.category-panel');
+  const lines = gridEl.querySelectorAll('.cmd-line');
+  let visible = 0;
 
-  panels.forEach((panel) => {
-    const chips = panel.querySelectorAll('.cmd-chip');
-    let visibleCount = 0;
-
-    chips.forEach((chip) => {
-      const match =
-        !q ||
-        chip.dataset.cmd.includes(q) ||
-        chip.dataset.desc.includes(q);
-      chip.classList.toggle('is-hidden', !match);
-      if (match) visibleCount += 1;
-    });
-
-    panel.classList.toggle('is-hidden', visibleCount === 0);
-    panel.querySelector('.category-count').textContent = `${visibleCount}`;
+  lines.forEach((line) => {
+    const match = !q || line.dataset.cmd.includes(q) || line.dataset.desc.includes(q);
+    line.classList.toggle('is-hidden', !match);
+    if (match) visible += 1;
   });
+
+  cmdTotalEl.textContent = `${visible} commands shown`;
 });
 
-/* Export a crisp 3840x2160 (4K) PNG wallpaper */
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+/* Export dense 3840x2160 (4K) tmux-matrix PNG wallpaper */
 exportBtn.addEventListener('click', () => {
   const W = 3840;
   const H = 2160;
@@ -448,99 +517,123 @@ exportBtn.addEventListener('click', () => {
   canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  // Background
-  ctx.fillStyle = '#090b0e';
+  // Pitch-black terminal void
+  ctx.fillStyle = '#050806';
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle 4K grid
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x <= W; x += 48) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, H);
-    ctx.stroke();
-  }
-  for (let y = 0; y <= H; y += 48) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(W, y);
-    ctx.stroke();
-  }
+  // Top WM Bar
+  ctx.fillStyle = '#0a0f0c';
+  ctx.fillRect(0, 0, W, 44);
+  ctx.strokeStyle = '#16241b';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 44);
+  ctx.lineTo(W, 44);
+  ctx.stroke();
 
-  // Title
-  const padX = 100;
-  ctx.fillStyle = '#eef2f6';
-  ctx.font = '700 60px "Space Grotesk", system-ui, sans-serif';
-  ctx.fillText('Linux Command Reference', padX, 115);
+  ctx.fillStyle = '#56d364';
+  ctx.font = '700 20px "JetBrains Mono", monospace';
+  ctx.fillText('[linux@4k:~]', 28, 29);
+  ctx.fillStyle = '#5a7864';
+  ctx.font = '400 18px "JetBrains Mono", monospace';
+  ctx.fillText('0:files  1:text  2:proc  3:net  4:perms  5:disk  6:sys  7:sec  8:dev', 210, 29);
 
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '400 24px "JetBrains Mono", monospace';
-  ctx.fillText('4K Desktop Cheat Sheet · 3840×2160 · 180+ Essential Commands', padX, 160);
+  // 6 Vertical Columns
+  const colCount = 6;
+  const colW = W / colCount;
+  const topY = 44;
+  const botY = H - 38;
 
-  // Draw 4x3 category cards
-  const cols = 4;
-  const gapX = 36;
-  const gapY = 36;
-  const startY = 205;
-  const cardW = (W - padX * 2 - gapX * (cols - 1)) / cols;
-  const cardH = 590;
+  COLUMN_PAIRS.forEach(([topIdx, botIdx], c) => {
+    const x = c * colW;
 
-  CATEGORIES.forEach((cat, idx) => {
-    const col = idx % cols;
-    const row = Math.floor(idx / cols);
-    const x = padX + col * (cardW + gapX);
-    const y = startY + row * (cardH + gapY);
+    if (c > 0) {
+      ctx.strokeStyle = '#16241b';
+      ctx.beginPath();
+      ctx.moveTo(x, topY);
+      ctx.lineTo(x, botY);
+      ctx.stroke();
+    }
 
-    // Card background
-    ctx.fillStyle = '#0f1318';
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(x, y, cardW, cardH, 16);
-    ctx.fill();
-    ctx.stroke();
+    const cats = [CATEGORIES[topIdx], CATEGORIES[botIdx]];
+    let curY = topY + 28;
 
-    // Accent bar + Category Name
-    ctx.fillStyle = cat.hex;
-    ctx.fillRect(x + 28, y + 32, 5, 26);
-
-    ctx.fillStyle = '#eef2f6';
-    ctx.font = '600 26px "Space Grotesk", system-ui, sans-serif';
-    ctx.fillText(cat.name, x + 46, y + 54);
-
-    // Commands
-    let cx = x + 28;
-    let cy = y + 106;
-    ctx.font = '500 20px "JetBrains Mono", monospace';
-
-    cat.commands.forEach((item) => {
-      const textW = ctx.measureText(item.cmd).width;
-      const chipW = textW + 26;
-      const chipH = 38;
-
-      if (cx + chipW > x + cardW - 28) {
-        cx = x + 28;
-        cy += chipH + 12;
+    cats.forEach((cat, pIdx) => {
+      if (pIdx > 0) {
+        curY += 12;
+        ctx.strokeStyle = '#16241b';
+        ctx.beginPath();
+        ctx.moveTo(x, curY);
+        ctx.lineTo(x + colW, curY);
+        ctx.stroke();
+        curY += 26;
       }
 
-      ctx.fillStyle = '#090b0e';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(cx, cy, chipW, chipH, 7);
-      ctx.fill();
-      ctx.stroke();
+      // Pane Header
+      ctx.fillStyle = cat.hex;
+      ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillText(cat.name, x + 18, curY);
 
-      ctx.fillStyle = '#eef2f6';
-      ctx.fillText(item.cmd, cx + 13, cy + 25);
+      ctx.fillStyle = '#4d6456';
+      ctx.font = '400 16px "JetBrains Mono", monospace';
+      ctx.fillText(`[${cat.label}]`, x + 310, curY);
+      curY += 30;
 
-      cx += chipW + 10;
+      // Command Lines
+      cat.commands.forEach((item, i) => {
+        const lnStr = String(i + 1).padStart(2, '0');
+        ctx.fillStyle = '#4d6456';
+        ctx.font = '400 17px "JetBrains Mono", monospace';
+        ctx.fillText(lnStr, x + 18, curY);
+
+        ctx.fillStyle = cat.hex;
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.fillText(item.cmd, x + 58, curY);
+
+        const cmdW = ctx.measureText(item.cmd).width;
+        const argText = item.ex.replace(item.cmd, '').trim() || `# ${item.desc.slice(0, 24)}`;
+        ctx.fillStyle = '#5a7864';
+        ctx.font = '400 16px "JetBrains Mono", monospace';
+        ctx.fillText(argText.slice(0, 26), x + 72 + cmdW, curY);
+
+        curY += 27;
+      });
     });
+
+    // ASCII Arch/Linux logo in bottom-right column
+    if (c === colCount - 1) {
+      const asciiLines = [
+        '       /\\',
+        '      /  \\',
+        '     / /\\ \\',
+        '    / /  \\ \\',
+        '   / /    \\ \\',
+        '  /_/      \\_\\'
+      ];
+      let ay = botY - 260;
+      ctx.fillStyle = '#56d364';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      asciiLines.forEach((line) => {
+        ctx.fillText(line, x + 40, ay);
+        ay += 26;
+      });
+      ctx.fillStyle = '#58a6ff';
+      ctx.font = '400 18px "JetBrains Mono", monospace';
+      ctx.fillText('OS: Linux 4K Reference  |  3840x2160', x + 40, ay + 24);
+    }
   });
 
+  // Bottom Tmux Statusline
+  ctx.fillStyle = '#0a0f0c';
+  ctx.fillRect(0, botY, W, 38);
+  ctx.fillStyle = '#3fb950';
+  ctx.fillRect(18, botY + 7, 92, 24);
+  ctx.fillStyle = '#030504';
+  ctx.font = '700 16px "JetBrains Mono", monospace';
+  ctx.fillText('NORMAL', 30, botY + 25);
+
   const link = document.createElement('a');
-  link.download = 'linux-commands-4k-wallpaper.png';
+  link.download = 'linux-commands-4k-tmux-wallpaper.png';
   link.href = canvas.toDataURL('image/png');
   link.click();
   showToast('Exported 3840×2160 4K PNG!');

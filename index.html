@@ -3,37 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linux Command Reference — 4K Interactive Wallpaper</title>
+  <title>Linux Commands — 4K Tiling Terminal Wallpaper</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="wallpaper-shell">
-    <header class="topbar">
-      <div class="brand">
-        <h1 class="brand-title">Linux Command Reference</h1>
-        <p class="brand-subtitle">Hover any command for details · Click to copy · 4K (3840×2160)</p>
+  <div class="terminal-frame">
+    <header class="wm-bar">
+      <div class="wm-left">
+        <span class="wm-tag">[linux@4k:~]</span>
+        <span>0:files 1:text 2:proc 3:net 4:perms 5:disk 6:sys 7:sec 8:dev</span>
       </div>
-      <div class="controls">
+      <div class="wm-right">
         <input
           id="searchInput"
-          class="search-input"
+          class="wm-search"
           type="search"
-          placeholder="Filter commands..."
+          placeholder="/ filter commands..."
           aria-label="Filter Linux commands"
           autocomplete="off"
         />
-        <button id="exportBtn" class="btn" type="button">Export 4K PNG</button>
+        <button id="exportBtn" class="wm-btn" type="button">[EXPORT 4K PNG]</button>
       </div>
     </header>
 
-    <section id="commandGrid" class="grid" aria-label="Linux command categories"></section>
-  </main>
+    <main id="tmuxGrid" class="tmux-grid" aria-label="Linux command panes"></main>
+
+    <footer class="tmux-status">
+      <div class="tmux-status-left">
+        <span class="tmux-session">NORMAL</span>
+        <span>~/.config/linux-cheatsheet/commands.sh</span>
+        <span id="cmdTotal">185 commands loaded</span>
+      </div>
+      <div>hover: inspect · click: copy · /: search</div>
+    </footer>
+  </div>
 
   <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true">
     <div class="tooltip-head">
