@@ -734,4 +734,121 @@ exportBtn.addEventListener('click', () => {
   showToast('Exported 3840×2160 4K PNG!');
 });
 
+/* Ambient 60fps Phosphor Particle & Data-Stream Background */
+(function initBackgroundAnimation() {
+  const canvas = document.getElementById('bgCanvas');
+  if (!canvas) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let streams = [];
+  let mouse = { x: -9999, y: -9999 };
+  const GLYPHS = '01abcdef$/>#*|';
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+
+    const particleCount = Math.min(75, Math.floor((width * height) / 28000));
+    particles = Array.from({ length: particleCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.8,
+      hue: Math.random() > 0.35 ? '86, 211, 100' : '88, 166, 255'
+    }));
+
+    const streamCols = Math.min(48, Math.floor(width / 46));
+    streams = Array.from({ length: streamCols }, (_, i) => ({
+      x: (i + 0.5) * (width / streamCols),
+      y: Math.random() * height,
+      speed: 0.45 + Math.random() * 0.85,
+      len: 8 + Math.floor(Math.random() * 12),
+      char: GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
+    }));
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  resize();
+
+  let frame = 0;
+  function tick() {
+    frame += 1;
+    ctx.clearRect(0, 0, width, height);
+
+    // Subtle cursor ambient glow
+    if (mouse.x > 0 && mouse.y > 0) {
+      const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 320);
+      grad.addColorStop(0, 'rgba(63, 185, 80, 0.11)');
+      grad.addColorStop(0.5, 'rgba(88, 166, 255, 0.04)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    // Soft falling phosphor glyphs
+    ctx.font = '12px "JetBrains Mono", monospace';
+    streams.forEach((s) => {
+      s.y += s.speed;
+      if (s.y > height + 160) {
+        s.y = -40;
+        s.char = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      }
+      if (frame % 18 === 0 && Math.random() > 0.65) {
+        s.char = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      }
+      ctx.fillStyle = 'rgba(86, 211, 100, 0.14)';
+      ctx.fillText(s.char, s.x, s.y);
+      ctx.fillStyle = 'rgba(63, 185, 80, 0.05)';
+      ctx.fillText(s.char, s.x, s.y - 16);
+    });
+
+    // Drifting constellation nodes & subtle links
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0) p.x = width;
+      if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      if (p.y > height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.hue}, 0.28)`;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j += 1) {
+        const q = particles[j];
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 140) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(86, 211, 100, ${(1 - dist / 140) * 0.12})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+})();
+
 renderGrid();

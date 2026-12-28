@@ -64,12 +64,23 @@ body::after {
   z-index: 40;
 }
 
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .terminal-frame {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
-  background: var(--bg-pane);
+  background: rgba(6, 9, 7, 0.72);
 }
 
 /* Top Slim WM / Polybar Status Bar */
@@ -397,6 +408,10 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .bg-canvas {
+    display: none;
+  }
+
   .wm-btn,
   .cmd-line,
   .tooltip,
