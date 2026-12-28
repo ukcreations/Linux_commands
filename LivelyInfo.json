@@ -1,0 +1,11 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "Linux Command Matrix 4K",
+  "Thumbnail": "index.html",
+  "Preview": "index.html",
+  "Desc": "4K interactive Linux command reference with 310+ commands, hover tooltips, and phosphor particle animation.",
+  "Author": "ukcreations",
+  "License": "MIT",
+  "Type": 1,
+  "FileName": "index.html"
+}
